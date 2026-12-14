@@ -1,0 +1,1936 @@
+<!doctype html>
+<html lang="en" data-theme="blue">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>COS Screen 6 — Latest filter and theme styling</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #000000;
+      --muted: #000000;
+      --line: #e6eaf0;
+      --paper: #ffffff;
+      --canvas: #f5f7fa;
+      --theme-primary: #4268d5;
+      --theme-on-primary: #ffffff;
+      --theme-panel: #4268d5;
+      --theme-panel-text: #ffffff;
+      --theme-hover: color-mix(in srgb, var(--theme-primary) 82%, #000000);
+      --theme-soft: color-mix(in srgb, var(--theme-primary) 8%, #ffffff);
+      --theme-tint: color-mix(in srgb, var(--theme-primary) 17%, #ffffff);
+      --theme-border: color-mix(in srgb, var(--theme-primary) 36%, #ffffff);
+      --theme-dark: var(--theme-panel);
+      --theme-dark-soft: color-mix(in srgb, var(--theme-dark) 88%, #ffffff);
+      --theme-success-text: color-mix(in srgb, var(--theme-primary) 12%, #14513e);
+      --theme-success-bg: color-mix(in srgb, var(--theme-primary) 8%, #d8eee5);
+      --theme-warning-text: color-mix(in srgb, var(--theme-primary) 12%, #704400);
+      --theme-warning-bg: color-mix(in srgb, var(--theme-primary) 7%, #fff0c2);
+      --theme-error-text: color-mix(in srgb, var(--theme-primary) 12%, #922626);
+      --theme-error-bg: color-mix(in srgb, var(--theme-primary) 7%, #ffe1df);
+      --theme-info-text: var(--theme-primary);
+      --theme-info-bg: var(--theme-soft);
+      --blue: var(--theme-primary);
+      --blue-soft: var(--theme-soft);
+      --green: var(--theme-primary);
+      --green-soft: var(--theme-success-bg);
+      --amber: var(--theme-warning-text);
+      --amber-soft: var(--theme-warning-bg);
+      --red: var(--theme-error-text);
+      --red-soft: var(--theme-error-bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    :root[data-theme="green"] {
+      --theme-primary: #238263;
+      --theme-panel: #238263;
+    }
+    :root[data-theme="orange"] {
+      --theme-primary: #F79421;
+      --theme-panel: #985300;
+    }
+    :root[data-theme="red"] {
+      --theme-primary: #C1282D;
+      --theme-panel: #C1282D;
+    }
+    :root[data-theme="brown"] {
+      --theme-primary: #2E1012;
+      --theme-panel: #2E1012;
+    }
+    :root[data-theme="teal"] {
+      --theme-primary: #0F766E;
+      --theme-panel: #0F766E;
+    }
+    :root[data-theme="navy"] {
+      --theme-primary: #1D3557;
+      --theme-panel: #1D3557;
+    }
+    :root[data-theme="indigo"] {
+      --theme-primary: #4F46E5;
+      --theme-panel: #4F46E5;
+    }
+    :root[data-theme="purple"] {
+      --theme-primary: #6D28D9;
+      --theme-panel: #6D28D9;
+    }
+    :root[data-theme="plum"] {
+      --theme-primary: #7E2D63;
+      --theme-panel: #7E2D63;
+    }
+    :root[data-theme="burgundy"] {
+      --theme-primary: #7F1D2D;
+      --theme-panel: #7F1D2D;
+    }
+    :root[data-theme="forest"] {
+      --theme-primary: #286749;
+      --theme-panel: #286749;
+    }
+    :root[data-theme="olive"] {
+      --theme-primary: #65712D;
+      --theme-panel: #65712D;
+    }
+    :root[data-theme="aqua"] {
+      --theme-primary: #087E8B;
+      --theme-panel: #087E8B;
+    }
+    :root[data-theme="gold"] {
+      --theme-primary: #9A6700;
+      --theme-panel: #9A6700;
+    }
+    :root[data-theme="charcoal"] {
+      --theme-primary: #303844;
+      --theme-panel: #303844;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--ink);
+      background: var(--canvas);
+      font-size: 14px;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--theme-tint);
+      outline-offset: 2px;
+    }
+
+    .app {
+      --sidebar-width: 248px;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    }
+
+    .app.sidebar-collapsed {
+      --sidebar-width: 0px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 24px 16px;
+      border-right: 2px solid var(--theme-border);
+      color: var(--theme-panel-text);
+      background: var(--theme-panel);
+    }
+
+    .sidebar[hidden], .scope-bar[hidden], .sidebar-filter-stack[hidden], .sidebar-filter-card[hidden] { display: none; }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 0 8px;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border-radius: 11px;
+      color: var(--theme-on-primary);
+      background: var(--theme-panel);
+      font-weight: 800;
+      letter-spacing: -.04em;
+    }
+
+    .brand strong, .brand span { display: block; }
+    .brand strong { font-size: 16px; }
+    .brand span { margin-top: 3px; color: var(--theme-panel-text); font-size: 12px; }
+
+    .nav-label {
+      margin: 0 10px 8px;
+      color: var(--theme-panel-text);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .nav-list {
+      display: grid;
+      gap: 5px;
+    }
+
+    .nav-item {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 0;
+      border-radius: 9px;
+      color: var(--theme-panel-text);
+      background: transparent;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .nav-item:hover { background: color-mix(in srgb, var(--theme-panel-text) 14%, transparent); }
+    .nav-item[aria-current="page"] {
+      color: var(--theme-on-primary);
+      background: var(--theme-panel);
+      box-shadow: inset 3px 0 var(--theme-tint);
+    }
+
+    .nav-item[aria-current="page"] .nav-icon { color: var(--theme-on-primary); }
+
+    .nav-icon {
+      width: 20px;
+      color: var(--theme-panel-text);
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .main { min-width: 0; }
+
+    .topbar {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      min-height: 72px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 32px;
+      color: var(--theme-panel-text);
+      background: var(--theme-panel);
+    }
+
+    .topbar::after {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: calc(-1 * var(--sidebar-width));
+      height: 4px;
+      background: var(--theme-border);
+      content: "";
+      pointer-events: none;
+    }
+
+    .crumb {
+      color: var(--theme-panel-text);
+      font-size: 13px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .demo-tools { display: flex; align-items: center; gap: 8px; }
+
+    .demo-tool {
+      display: grid;
+      gap: 3px;
+      color: var(--theme-panel-text);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .demo-tool select {
+      min-height: 34px;
+      max-width: 180px;
+      padding: 0 9px;
+      border: 1px solid var(--theme-border);
+      border-radius: 8px;
+      color: var(--ink);
+      background: #fff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .icon-button, .avatar {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border: 1px solid var(--theme-border);
+      border-radius: 10px;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .icon-button:hover, .avatar:hover { background: var(--theme-soft); }
+
+    .avatar {
+      border: 1px solid var(--theme-border);
+      border-radius: 50%;
+      color: var(--ink);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .content {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 30px 32px 48px;
+    }
+
+    .page-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      margin-bottom: 7px;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(24px, 3vw, 30px);
+      letter-spacing: -.035em;
+    }
+
+    .subheading {
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 38px;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 0 13px;
+      border: 1px solid var(--theme-border);
+      border-radius: 9px;
+      color: var(--ink);
+      background: #fff;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .button:hover { background: var(--theme-soft); }
+    .button.primary {
+      border-color: var(--theme-border);
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .button.primary:hover { background: var(--theme-soft); }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .stats {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-bottom: 18px;
+    }
+
+    .two-col { grid-template-columns: minmax(0, 1.35fr) minmax(280px, .85fr); }
+    .three-col { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .card {
+      min-width: 0;
+      padding: 19px;
+      border: 1px solid var(--theme-border);
+      border-radius: 14px;
+      background: var(--paper);
+      box-shadow: 0 2px 6px rgba(27, 45, 70, .025);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .stat-value {
+      margin-top: 10px;
+      font-size: 28px;
+      font-weight: 750;
+      letter-spacing: -.04em;
+    }
+
+    .stat-foot {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .stat-foot .good { color: var(--ink); font-weight: 700; }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: -.01em;
+    }
+
+    .small-link {
+      min-height: 34px;
+      padding: 0 9px;
+      border: 1px solid var(--theme-border);
+      border-radius: 7px;
+      color: var(--ink);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .small-link:hover { background: var(--theme-soft); }
+
+    .task-list, .report-list, .action-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .task-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-top: 1px solid #eef0f4;
+    }
+
+    .task-row:first-child { border-top: 0; }
+    .task-row strong, .task-row span { display: block; }
+    .task-row strong { font-size: 13px; }
+    .task-row span { margin-top: 4px; color: var(--muted); font-size: 12px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 8px;
+      border-radius: 20px;
+      color: var(--ink);
+      background: var(--theme-soft);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .badge.pending { color: var(--ink); background: var(--theme-warning-bg); }
+    .badge.ok { color: var(--ink); background: var(--theme-success-bg); }
+    .badge.alert { color: var(--ink); background: var(--theme-error-bg); }
+    .badge.info { color: var(--ink); background: var(--theme-info-bg); }
+
+    .shortcut {
+      display: flex;
+      min-height: 92px;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 15px;
+      border: 1px solid var(--theme-border);
+      border-radius: 12px;
+      color: var(--ink);
+      background: #fff;
+      text-align: left;
+    }
+
+    .shortcut:hover { background: var(--theme-soft); }
+
+    .shortcut-icon {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid var(--theme-border);
+      border-radius: 10px;
+      color: var(--ink);
+      background: #fff;
+      font-weight: 800;
+    }
+
+    .shortcut strong, .shortcut span { display: block; }
+    .shortcut strong { margin-top: 1px; font-size: 14px; }
+    .shortcut span { margin-top: 5px; color: var(--muted); font-size: 12px; line-height: 1.4; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .search {
+      min-width: 210px;
+      flex: 1;
+      min-height: 38px;
+      padding: 0 12px;
+      border: 1px solid var(--theme-border);
+      border-radius: 9px;
+      outline: none;
+      background: white;
+    }
+
+    .search:focus, select:focus, input:focus { border-color: var(--theme-border); outline: 3px solid var(--theme-tint); }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--theme-border);
+      border-radius: 11px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--theme-border);
+      font-size: 13px;
+    }
+
+    th {
+      color: var(--ink);
+      background: var(--theme-soft);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+    td strong { font-weight: 700; }
+
+    .row-action {
+      padding: 5px 9px;
+      border: 1px solid var(--theme-border);
+      border-radius: 7px;
+      color: var(--ink);
+      background: #fff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .empty-note {
+      padding: 30px;
+      border: 1px dashed var(--theme-border);
+      border-radius: 12px;
+      color: var(--muted);
+      background: #fff;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .report-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 0;
+      border-top: 1px solid #eef0f4;
+    }
+
+    .report-item:first-child { border-top: 0; }
+    .report-item strong, .report-item span { display: block; }
+    .report-item strong { font-size: 13px; }
+    .report-item span { margin-top: 4px; color: var(--muted); font-size: 12px; }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      min-height: 39px;
+      padding: 0 10px;
+      border: 1px solid var(--theme-border);
+      border-radius: 8px;
+      color: var(--ink);
+      background: white;
+    }
+
+    .field-help {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .notice {
+      margin-bottom: 18px;
+      padding: 11px 14px;
+      border: 1px solid var(--theme-border);
+      border-radius: 10px;
+      color: var(--ink);
+      background: var(--theme-soft);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .scope-bar {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      align-items: center;
+      gap: 12px 18px;
+      padding: 13px 30px 12px;
+      border-top: 4px solid var(--theme-border);
+      border-bottom: 2px solid var(--theme-border);
+      background: var(--theme-soft);
+    }
+
+    .scope-bar.secondary {
+      border-top: 2px solid var(--theme-border);
+      border-left: 4px solid var(--theme-border);
+      background: var(--theme-soft);
+    }
+
+    .scope-heading {
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .scope-fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .app[data-demo="1"] #topScopeFields { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+    .scope-fields .field label {
+      color: var(--ink);
+      font-size: 12px;
+    }
+
+    .scope-fields .field select {
+      min-height: 35px;
+      border: 1px solid var(--theme-border);
+      border-radius: 8px;
+      color: var(--ink);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 400;
+    }
+
+    .scope-fields .field select:hover,
+    .sidebar-fields .field select:hover,
+    .demo-tool select:hover { border-color: var(--theme-border); }
+
+    .scope-summary {
+      grid-column: 2;
+      margin: 0;
+      color: var(--ink);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .sidebar-filter-stack { display: grid; gap: 12px; }
+
+    .sidebar-filter-card {
+      overflow: hidden;
+      border: 1px solid var(--theme-border);
+      border-radius: 11px;
+      color: var(--ink);
+      background: var(--theme-soft);
+    }
+
+    .sidebar-filter-card summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      list-style: none;
+      text-transform: uppercase;
+    }
+
+    .sidebar-filter-card[data-collapsible="false"] summary { cursor: default; }
+    .sidebar-filter-card[data-collapsible="false"] summary::after { display: none; }
+    .sidebar-filter-card summary::-webkit-details-marker { display: none; }
+    .sidebar-filter-card summary::after {
+      color: var(--ink);
+      content: "+";
+      font-size: 15px;
+      line-height: 1;
+    }
+    .sidebar-filter-card[open] summary { border-bottom: 1px solid var(--theme-border); }
+    .sidebar-filter-card[open] summary::after { content: "-"; }
+
+    .sidebar-fields {
+      display: grid;
+      gap: 10px;
+      padding: 10px 11px 12px;
+    }
+
+    .sidebar-fields .field label {
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .sidebar-fields .field select {
+      width: 100%;
+      min-height: 36px;
+      padding: 0 9px;
+      border: 1px solid var(--theme-border);
+      border-radius: 8px;
+      color: var(--ink);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 400;
+    }
+
+    .multi-filter {
+      min-width: 0;
+      border: 1px solid var(--theme-border);
+      border-radius: 8px;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .multi-filter > summary {
+      display: flex;
+      min-height: 47px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .multi-filter > summary::-webkit-details-marker { display: none; }
+    .multi-filter > summary::after {
+      flex: 0 0 auto;
+      color: var(--ink);
+      content: "+";
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .multi-filter[open] > summary { border-bottom: 1px solid var(--theme-border); }
+    .multi-filter[open] > summary::after { content: "-"; }
+    .multi-filter-title, .multi-filter-value { display: block; min-width: 0; }
+    .multi-filter-title { color: var(--ink); font-size: 12px; font-weight: 800; }
+    .multi-filter-value {
+      overflow: hidden;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 400;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .multi-options {
+      display: grid;
+      max-height: 210px;
+      gap: 2px;
+      overflow-y: auto;
+      padding: 5px;
+      background: #fff;
+    }
+
+    .multi-option {
+      display: flex;
+      min-height: 32px;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 7px;
+      border-radius: 5px;
+      color: var(--ink);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.3;
+    }
+
+    .multi-option:hover { background: var(--theme-soft); }
+    .multi-option.select-all { border-bottom: 1px solid var(--theme-border); font-weight: 800; }
+    .multi-option input {
+      width: 15px;
+      height: 15px;
+      flex: 0 0 auto;
+      margin: 0;
+      border: 1px solid var(--theme-border);
+      accent-color: var(--theme-primary);
+    }
+
+    .settings-content {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .settings-card {
+      padding: 15px;
+      border: 1px solid var(--theme-border);
+      border-radius: 11px;
+      background: #fff;
+    }
+
+    .settings-card strong { display: block; font-size: 14px; }
+    .settings-card span { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; line-height: 1.45; }
+
+    .empty-note {
+      min-height: 100px;
+      display: grid;
+      align-content: center;
+      gap: 6px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 4;
+      padding: 12px 16px;
+      border-radius: 10px;
+      color: white;
+      background: var(--theme-dark);
+      box-shadow: 0 8px 24px rgba(23, 40, 62, .2);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity .18s ease, transform .18s ease;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .footnote {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 1200px) {
+      .sidebar-filter-stack { padding-top: 38px; }
+    }
+
+    @media (max-width: 980px) {
+      .app { --sidebar-width: 220px; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); }
+      .sidebar { padding: 18px 12px; }
+      .topbar { padding-right: 22px; padding-left: 22px; }
+      .scope-bar { grid-template-columns: 72px minmax(0, 1fr); padding-right: 22px; padding-left: 22px; }
+      .app[data-demo="1"] #topScopeFields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      .app { --sidebar-width: 0px; display: block; }
+      .app.sidebar-collapsed { --sidebar-width: 0px; display: block; }
+      .sidebar { gap: 14px; padding: 14px; }
+      .nav-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-label { margin-top: 2px; }
+      .topbar { min-height: 60px; align-items: flex-start; flex-direction: column; padding: 12px 14px; }
+      .top-actions { width: 100%; justify-content: space-between; }
+      .demo-tools { gap: 6px; }
+      .demo-tool select { max-width: 130px; }
+      .scope-bar { grid-template-columns: 1fr; padding: 12px 14px; }
+      .scope-bar.secondary { border-left: 0; border-top: 3px solid var(--theme-border); }
+      .scope-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .app[data-demo="1"] #topScopeFields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .scope-summary { grid-column: 1; }
+      .page-heading { align-items: stretch; flex-direction: column; margin-bottom: 18px; }
+      .page-heading .button { align-self: flex-start; }
+      .field-grid, .grid.two-col, .grid.three-col { grid-template-columns: 1fr; }
+      .toolbar { flex-wrap: wrap; }
+      .toolbar .search { min-width: 100%; }
+      .settings-content { grid-template-columns: 1fr; }
+    }
+
+    .archive-banner { display: grid; gap: 5px; margin: 0 0 16px; padding: 11px 14px; border: 1px solid var(--theme-border); border-left: 4px solid var(--theme-primary); border-radius: 9px; color: #000; background: #fff; line-height: 1.4; }
+    .archive-banner strong { font-size: 13px; }
+    .archive-banner span { font-size: 12px; }
+    .archive-banner small { color: #333; font-size: 11px; }
+
+  </style>
+</head>
+<body>
+  <div class="app" id="appShell">
+    <aside class="sidebar" id="sidePanel" aria-label="Application navigation">
+      <div class="brand">
+        <div class="brand-mark">C</div>
+        <div><strong>COS Pilot 2</strong><span>People operations</span></div>
+      </div>
+
+      <div class="sidebar-filter-stack" id="sidebarFilters" hidden>
+        <details class="sidebar-filter-card" id="sidebarOrganizationGroup" hidden>
+          <summary>Organization Filter</summary>
+          <div class="sidebar-fields" id="sidebarOrganizationFields"></div>
+        </details>
+        <details class="sidebar-filter-card" id="sidebarWorkspaceGroup" open hidden>
+          <summary>Workspace Filter</summary>
+          <div class="sidebar-fields" id="sidebarFilterFields"></div>
+        </details>
+        <details class="sidebar-filter-card" id="sidebarItemGroup" open hidden>
+          <summary>Item filter</summary>
+          <div class="sidebar-fields" id="sidebarItemFields"></div>
+        </details>
+      </div>
+
+      <div id="sideNavigation">
+        <p class="nav-label" id="workspaceLabel">EMP · Registration</p>
+        <nav class="nav-list" aria-label="Workspace views">
+          <button class="nav-item" data-view="dashboard" aria-current="page"><span class="nav-icon">◫</span><span>Dashboard</span></button>
+          <button class="nav-item" data-view="actions"><span class="nav-icon">＋</span><span>Actions</span></button>
+          <button class="nav-item" data-view="review"><span class="nav-icon">◷</span><span>Review</span></button>
+          <button class="nav-item" data-view="data"><span class="nav-icon">▤</span><span>Data</span></button>
+          <button class="nav-item" data-view="reports"><span class="nav-icon">▥</span><span>Reports</span></button>
+          <button class="nav-item" data-view="custom"><span class="nav-icon">⚙</span><span>Custom reports</span></button>
+          <button class="nav-item" data-view="history"><span class="nav-icon">↺</span><span>History</span></button>
+          <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span><span>Settings</span></button>
+        </nav>
+      </div>
+
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="crumb"><span id="moduleCrumb">Demo Company A / HRMS / EMP / Registration</span> &nbsp;›&nbsp; <strong id="viewCrumb">Dashboard</strong></div>
+        <div class="top-actions">
+          <div class="demo-tools" aria-label="Demo and theme selection">
+            <label class="demo-tool" for="demoPicker">Screen demo
+              <select id="demoPicker" aria-label="Select screen demo">
+                <option value="1">Screen Demo 1</option>
+                <option value="2">Screen Demo 2</option>
+                <option value="3">Screen Demo 3</option>
+                <option value="4">Screen Demo 4</option>
+                <option value="5">Screen Demo 5</option>
+                <option value="6">Screen Demo 6</option>
+                <option value="7">Screen Demo 7 · Preferred</option>
+                <option value="8">Screen Demo 8 · Checkboxes</option>
+              </select>
+            </label>
+            <label class="demo-tool" for="themePicker">Theme
+              <select id="themePicker" aria-label="Select theme">
+                <option value="blue">COS Blue</option>
+                <option value="green">COS Green</option>
+                <option value="orange">MFC Orange</option>
+                <option value="red">MFC Red</option>
+                <option value="brown">MFC Brown</option>
+                <option value="teal">Teal</option>
+                <option value="navy">Navy</option>
+                <option value="indigo">Indigo</option>
+                <option value="purple">Purple</option>
+                <option value="plum">Plum</option>
+                <option value="burgundy">Burgundy</option>
+                <option value="forest">Forest</option>
+                <option value="olive">Olive</option>
+                <option value="aqua">Aqua</option>
+                <option value="gold">Gold</option>
+                <option value="charcoal">Charcoal</option>
+              </select>
+            </label>
+          </div>
+          <button class="icon-button" id="settingsButton" aria-label="Open settings" title="Settings">⚙</button>
+          <button class="icon-button" aria-label="Notifications" title="Notifications">♧</button>
+          <button class="avatar" id="accountButton" aria-label="Open account" title="Account">DU</button>
+        </div>
+      </header>
+
+      <section class="scope-bar" id="topScopeBar" aria-label="Top bar organization filters">
+        <div class="scope-heading" id="topScopeHeading">Filters</div>
+        <div class="scope-fields" id="topScopeFields"></div>
+        <p class="scope-summary" id="scopeSummary">Current scope: Demo Company A</p>
+      </section>
+
+      <section class="scope-bar secondary" id="secondScopeBar" aria-label="Top bar 2 workspace filters" hidden>
+        <div class="scope-heading" id="secondScopeHeading">Workspace</div>
+        <div class="scope-fields" id="secondScopeFields"></div>
+      </section>
+
+      <div class="content">
+        <div class="archive-banner"><strong>Reconstructed archive · Revision 6</strong><span>Latest recorded styling: dark side/top panels, full-width themed divider, light filter cards, white bordered controls, and the 16-theme matrix.</span><small>Recreated from the conversation record; this is not an original saved snapshot.</small></div>
+
+        <div id="prototypeNotice" class="notice">
+          Prototype only. Use Screen Demo to compare placements and Theme to preview themes. All labels and data are synthetic.
+        </div>
+
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow" id="eyebrow">EMPLOYEE MANAGEMENT · EMP</div>
+            <h1 id="pageTitle">Dashboard</h1>
+            <p class="subheading" id="pageSubtitle">A quick view of employee records and work that needs attention.</p>
+          </div>
+          <button class="button primary" id="primaryAction">＋ Add employee</button>
+        </div>
+
+        <section id="viewContent" aria-live="polite"></section>
+        <p class="footnote">Visual concept only. Screen filters demonstrate layout and state; they do not query or change real records. Pilot 2 HRMS shared design and EMP design are drafts.</p>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const viewCopy = {
+      dashboard: ["Dashboard", "A quick view of employee records and work that needs attention.", "＋ Add employee"],
+      actions: ["Actions", "Start a guided task or make a permitted change.", "＋ New action"],
+      review: ["Review", "Review pending changes and data checks before they affect the records.", "Open review queue"],
+      data: ["Data", "Browse registered employee data. Edit a row through its field-and-value form.", "＋ Add record"],
+      reports: ["Reports", "Run standard employee reports and review the resulting lists.", "Run report"],
+      custom: ["Custom reports", "Choose fields and conditions, then run or save a private report.", "＋ Build report"],
+      history: ["History", "See field-level changes with actor, time, reason and batch.", "Export history"],
+      settings: ["Settings", "Review settings for the selected module and organizational scope.", "Save settings"]
+    };
+
+    const screens = {
+      dashboard: `
+        <div class="grid stats">
+          <article class="card"><div class="stat-label">Active employees</div><div class="stat-value">248</div><div class="stat-foot"><span class="good">↑ 4</span> this month</div></article>
+          <article class="card"><div class="stat-label">Open ID maps</div><div class="stat-value">236</div><div class="stat-foot">12 records need a map</div></article>
+          <article class="card"><div class="stat-label">Pending review</div><div class="stat-value">08</div><div class="stat-foot">Changes awaiting approval</div></article>
+          <article class="card"><div class="stat-label">Data checks</div><div class="stat-value">03</div><div class="stat-foot">Items need attention</div></article>
+        </div>
+        <div class="grid two-col">
+          <article class="card">
+            <div class="card-title-row"><h2>Work needing attention</h2><button class="small-link" data-goto="review">View review queue →</button></div>
+            <div class="task-list">
+              <div class="task-row"><div><strong>New employee changes</strong><span>5 changes waiting for an HR manager</span></div><span class="badge pending">Pending</span></div>
+              <div class="task-row"><div><strong>ID map checks</strong><span>2 rows have an external name mismatch</span></div><span class="badge alert">Needs review</span></div>
+              <div class="task-row"><div><strong>Missing joining dates</strong><span>3 employee records need a date source</span></div><span class="badge info">Data check</span></div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-title-row"><h2>Quick actions</h2><span class="badge">EMP</span></div>
+            <div class="action-list">
+              <button class="shortcut" data-goto="actions"><span class="shortcut-icon">＋</span><span><strong>Register employee</strong><span>Create a new employee record</span></span></button>
+              <button class="shortcut" data-goto="actions"><span class="shortcut-icon">⇧</span><span><strong>Import employee details</strong><span>Load a file and review its checks</span></span></button>
+              <button class="shortcut" data-goto="reports"><span class="shortcut-icon">▥</span><span><strong>Open a report</strong><span>Find missing or incomplete records</span></span></button>
+            </div>
+          </article>
+        </div>`,
+
+      actions: `
+        <div class="grid three-col">
+          <button class="shortcut" data-toast="Employee registration flow opened in demo mode."><span class="shortcut-icon">＋</span><span><strong>Register employee</strong><span>Enter initial identity details and submit for approval.</span></span></button>
+          <button class="shortcut" data-toast="Import preview opened in demo mode."><span class="shortcut-icon">⇧</span><span><strong>Import data</strong><span>Select a file, preview rows, validate, then submit.</span></span></button>
+          <button class="shortcut" data-toast="ID map change flow opened in demo mode."><span class="shortcut-icon">↔</span><span><strong>Change an ID map</strong><span>Set an effective date and check for overlap.</span></span></button>
+          <button class="shortcut" data-toast="Employee details flow opened in demo mode."><span class="shortcut-icon">▤</span><span><strong>Update employee details</strong><span>Use the row editor; sensitive fields remain masked by role.</span></span></button>
+          <button class="shortcut" data-toast="This action is a visual placeholder."><span class="shortcut-icon">✓</span><span><strong>Run data checks</strong><span>Find incomplete or inconsistent records.</span></span></button>
+          <button class="shortcut" data-goto="reports"><span class="shortcut-icon">▥</span><span><strong>Run a standard report</strong><span>Open predefined employee reports.</span></span></button>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <div class="card-title-row"><h2>Action flow</h2><span class="badge info">Example</span></div>
+          <div class="task-list">
+            <div class="task-row"><div><strong>1 · Choose the task</strong><span>Registration, import, ID map change or details update</span></div><span class="badge">Start</span></div>
+            <div class="task-row"><div><strong>2 · Enter or preview data</strong><span>Show validation and explain any blocked fields</span></div><span class="badge">Check</span></div>
+            <div class="task-row"><div><strong>3 · Submit for decision</strong><span>Pending changes do not affect facts until approved</span></div><span class="badge pending">Approval</span></div>
+          </div>
+        </div>`,
+
+      review: `
+        <div class="grid stats">
+          <article class="card"><div class="stat-label">Waiting for approval</div><div class="stat-value">05</div><div class="stat-foot">Submitted by HR executives</div></article>
+          <article class="card"><div class="stat-label">Data checks</div><div class="stat-value">02</div><div class="stat-foot">Need owner or HR review</div></article>
+          <article class="card"><div class="stat-label">Ready to resolve</div><div class="stat-value">01</div><div class="stat-foot">No change applied yet</div></article>
+          <article class="card"><div class="stat-label">Approved today</div><div class="stat-value">04</div><div class="stat-foot">Recorded in history</div></article>
+        </div>
+        <article class="card">
+          <div class="card-title-row"><h2>Review queue</h2><span class="badge pending">8 items</span></div>
+          <div class="toolbar"><input class="search" aria-label="Search review queue" placeholder="Search task or employee ID"><select aria-label="Filter review status"><option>All statuses</option><option>Pending approval</option><option>Needs attention</option></select><button class="button">Date range</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Item</th><th>Employee</th><th>Submitted</th><th>Reason</th><th>Status</th><th></th></tr></thead><tbody>
+            <tr><td><strong>Employee details</strong></td><td>Employee 9001</td><td>14-Dec-2026</td><td>New record</td><td><span class="badge pending">Pending approval</span></td><td><button class="row-action" data-toast="Review detail opened in demo mode.">Review</button></td></tr>
+            <tr><td><strong>ID map change</strong></td><td>Employee 9002</td><td>14-Dec-2026</td><td>External ID updated</td><td><span class="badge pending">Pending approval</span></td><td><button class="row-action" data-toast="Review detail opened in demo mode.">Review</button></td></tr>
+            <tr><td><strong>Import check</strong></td><td>Employee 9003</td><td>13-Dec-2026</td><td>Start date missing</td><td><span class="badge alert">Needs attention</span></td><td><button class="row-action" data-toast="Review detail opened in demo mode.">Review</button></td></tr>
+          </tbody></table></div>
+        </article>`,
+
+      data: `
+        <article class="card">
+          <div class="card-title-row"><div><h2>Employee records</h2><div class="stat-foot">Read-only table · use Edit to change a row</div></div><button class="button">Import</button></div>
+          <div class="toolbar"><input class="search" id="dataSearch" aria-label="Search employee data" placeholder="Search employee ID or status"><button class="button" data-toast="Date filter panel opened in demo mode.">Date range</button><button class="button" data-toast="Export started in demo mode.">Export</button></div>
+          <div class="table-wrap"><table id="employeeTable"><thead><tr><th>Employee ID ⇅</th><th>Employee</th><th>Status ⇅</th><th>Joining date ⇅</th><th>Open ID maps</th><th></th></tr></thead><tbody>
+            <tr><td><strong>9001</strong></td><td>Demo Employee 9001</td><td><span class="badge ok">Active</span></td><td>02-Dec-2026</td><td>2</td><td><button class="row-action" data-toast="Field/value row editor opened in demo mode.">Edit</button></td></tr>
+            <tr><td><strong>9002</strong></td><td>Demo Employee 9002</td><td><span class="badge ok">Active</span></td><td>03-Dec-2026</td><td>1</td><td><button class="row-action" data-toast="Field/value row editor opened in demo mode.">Edit</button></td></tr>
+            <tr><td><strong>9003</strong></td><td>Demo Employee 9003</td><td><span class="badge pending">Pending</span></td><td>—</td><td>0</td><td><button class="row-action" data-toast="Field/value row editor opened in demo mode.">Edit</button></td></tr>
+            <tr><td><strong>9004</strong></td><td>Demo Employee 9004</td><td><span class="badge ok">Active</span></td><td>05-Dec-2026</td><td>2</td><td><button class="row-action" data-toast="Field/value row editor opened in demo mode.">Edit</button></td></tr>
+          </tbody></table></div>
+        </article>`,
+
+      reports: `
+        <div class="grid two-col">
+          <article class="card">
+            <div class="card-title-row"><h2>Standard employee reports</h2><span class="badge info">5 reports</span></div>
+            <div class="report-list">
+              <div class="report-item"><div><strong>Employees with no open ID map</strong><span>Employees without a current external-system ID</span></div><button class="row-action" data-toast="Report preview opened in demo mode.">Run</button></div>
+              <div class="report-item"><div><strong>Employees without joining date</strong><span>Check source records before completing dates</span></div><button class="row-action" data-toast="Report preview opened in demo mode.">Run</button></div>
+              <div class="report-item"><div><strong>Employees without an Attendo ID</strong><span>Find missing attendance-system mappings</span></div><button class="row-action" data-toast="Report preview opened in demo mode.">Run</button></div>
+              <div class="report-item"><div><strong>Changed external IDs</strong><span>Closed ID-map rows for the selected period</span></div><button class="row-action" data-toast="Report preview opened in demo mode.">Run</button></div>
+              <div class="report-item"><div><strong>Missing bank or UAN details</strong><span>Sensitive values are never shown in this summary</span></div><button class="row-action" data-toast="Report preview opened in demo mode.">Run</button></div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-title-row"><h2>Report options</h2></div>
+            <div class="field-grid">
+              <div class="field"><label for="report-period">Period</label><select id="report-period"><option>This month</option><option>Last month</option><option>Custom range</option></select></div>
+              <div class="field"><label for="report-status">Employee status</label><select id="report-status"><option>All statuses</option><option>Active</option><option>Pending</option></select></div>
+            </div>
+            <div style="margin-top:16px"><button class="button primary" data-toast="Report generated in demo mode.">Run selected report</button></div>
+          </article>
+        </div>`,
+
+      custom: `
+        <div class="grid two-col">
+          <article class="card">
+            <div class="card-title-row"><h2>Build a custom report</h2><span class="badge info">Private to you</span></div>
+            <div class="field-grid">
+              <div class="field"><label for="report-name">Report name</label><input id="report-name" value="Employee review list"></div>
+              <div class="field"><label for="report-table">Start from</label><select id="report-table"><option>Employee</option><option>ID map</option><option>Employee details</option></select></div>
+              <div class="field"><label for="report-columns">Columns</label><select id="report-columns"><option>Employee ID, Status, Joining date</option><option>Employee ID, ID system, Map status</option></select><div class="field-help">Sensitive fields are masked according to your role.</div></div>
+              <div class="field"><label for="report-condition">Condition</label><select id="report-condition"><option>Status equals Active</option><option>Joining date is blank</option><option>Employee ID contains…</option></select></div>
+            </div>
+            <div style="display:flex;gap:9px;margin-top:18px"><button class="button primary" data-toast="Custom report preview generated in demo mode.">Run report</button><button class="button" data-toast="Report saved privately in demo mode.">Save report</button></div>
+          </article>
+          <article class="card">
+            <div class="card-title-row"><h2>Preview</h2><span class="badge">Sample</span></div>
+            <div class="empty-note">Run the report to see a filtered preview.<br>Reports are private to their maker in the Pilot 2 design.</div>
+          </article>
+        </div>`,
+
+      history: `
+        <article class="card">
+          <div class="card-title-row"><div><h2>Change history</h2><div class="stat-foot">One row per changed field · sensitive values masked</div></div><button class="button" data-toast="History export started in demo mode.">Export</button></div>
+          <div class="toolbar"><input class="search" aria-label="Search history" placeholder="Search user, field or employee ID"><button class="button" data-toast="History date filter opened in demo mode.">Date range</button><button class="button">All changes</button></div>
+          <div class="table-wrap"><table><thead><tr><th>When</th><th>User</th><th>Employee</th><th>Field</th><th>Old value</th><th>New value</th><th>Reason</th><th>Batch</th></tr></thead><tbody>
+            <tr><td>14-Dec-2026 10:42</td><td>Demo HR Manager</td><td>9001</td><td>Status</td><td>Pending</td><td>Active</td><td>Approved</td><td>BT-00021</td></tr>
+            <tr><td>14-Dec-2026 09:18</td><td>Demo HR Executive</td><td>9002</td><td>External ID</td><td>••••••</td><td>••••••</td><td>Correction</td><td>BT-00020</td></tr>
+            <tr><td>13-Dec-2026 16:05</td><td>Demo HR Admin</td><td>9004</td><td>Joining date</td><td>—</td><td>05-Dec-2026</td><td>Source verified</td><td>BT-00018</td></tr>
+          </tbody></table></div>
+        </article>`,
+
+      settings: `
+        <article class="card">
+          <div class="card-title-row"><div><h2>Settings for this workspace</h2><div class="stat-foot">The selected scope stays visible while you configure relevant settings.</div></div><span class="badge info">Demo</span></div>
+          <div class="settings-content">
+            <div class="settings-card"><strong>Employee ID generation</strong><span>Choose automatic or manual ID creation and review the configured format.</span><button class="row-action" data-toast="Employee ID settings opened in demo mode." style="margin-top:12px">Open</button></div>
+            <div class="settings-card"><strong>Data validation</strong><span>Review required fields and validation rules for the selected component.</span><button class="row-action" data-toast="Validation settings opened in demo mode." style="margin-top:12px">Open</button></div>
+            <div class="settings-card"><strong>Privacy and masking</strong><span>Sensitive values remain masked unless the role allows access.</span><button class="row-action" data-toast="Privacy settings opened in demo mode." style="margin-top:12px">Open</button></div>
+            <div class="settings-card"><strong>Scope note</strong><span>Organization-scoped settings may use the selected scope. Global settings stay available.</span><span class="badge">No data saved</span></div>
+          </div>
+        </article>`
+    };
+
+    const moduleNames = {
+      EMP: "Employee Management",
+      DAM: "Attendance",
+      PAM: "Payroll",
+      UFM: "Uniform",
+      FIN: "Finance",
+      DM: "Data Management"
+    };
+
+    const modulesByEngine = {
+      HRMS: [
+        ["EMP", "EMP · Employee Management"],
+        ["DAM", "DAM · Attendance"],
+        ["PAM", "PAM · Payroll"],
+        ["UFM", "UFM · Uniform"]
+      ],
+      FIN: [["FIN", "Finance · design pending"]],
+      DM: [["DM", "Data Management · design pending"]]
+    };
+
+    const componentsByModule = {
+      EMP: [
+        ["REGISTRATION", "Registration"],
+        ["ID_MAP", "ID map"],
+        ["DETAILS", "Details"]
+      ],
+      DAM: [
+        ["LIFECYCLE", "EMP lifecycle"],
+        ["SHIFT_ROSTERS", "Shift & rosters"],
+        ["ATTENDANCE", "Attendance"],
+        ["DAILY_SUMMARY", "Daily summary"],
+        ["MONTHLY_SUMMARY", "Monthly summary"]
+      ],
+      PAM: [["PENDING", "Design pending"]],
+      UFM: [["PENDING", "Design pending"]],
+      FIN: [["PENDING", "Design pending"]],
+      DM: [["PENDING", "Design pending"]]
+    };
+
+    const scopeOrder = ["company", "region", "city", "area", "location", "outlet"];
+    const scopeLabels = {
+      company: "Company",
+      region: "Region",
+      city: "City",
+      area: "Area",
+      location: "Location",
+      outlet: "Outlet"
+    };
+    const scopeChoices = {
+      company: [
+        ["DEMO_A", "Demo Company A"],
+        ["DEMO_B", "Demo Company B"]
+      ],
+      region: {
+        DEMO_A: [["NORTH", "North Region"], ["SOUTH", "South Region"]],
+        DEMO_B: [["CENTRAL", "Central Region"], ["EAST", "East Region"]]
+      },
+      city: {
+        NORTH: [["CITY_N1", "North City One"], ["CITY_N2", "North City Two"]],
+        SOUTH: [["CITY_S1", "South City One"]],
+        CENTRAL: [["CITY_C1", "Central City One"]],
+        EAST: [["CITY_E1", "East City One"]]
+      },
+      area: {
+        CITY_N1: [["AREA_N1A", "North Area A"], ["AREA_N1B", "North Area B"]],
+        CITY_N2: [["AREA_N2A", "North Area C"]],
+        CITY_S1: [["AREA_S1A", "South Area A"]],
+        CITY_C1: [["AREA_C1A", "Central Area A"]],
+        CITY_E1: [["AREA_E1A", "East Area A"]]
+      },
+      location: {
+        AREA_N1A: [["LOC_N1A1", "North Location One"], ["LOC_N1A2", "North Location Two"]],
+        AREA_N1B: [["LOC_N1B1", "North Location Three"]],
+        AREA_N2A: [["LOC_N2A1", "North Location Four"]],
+        AREA_S1A: [["LOC_S1A1", "South Location One"]],
+        AREA_C1A: [["LOC_C1A1", "Central Location One"]],
+        AREA_E1A: [["LOC_E1A1", "East Location One"]]
+      },
+      outlet: {
+        LOC_N1A1: [["OUT_N1A1A", "North Outlet One"], ["OUT_N1A1B", "North Outlet Two"]],
+        LOC_N1A2: [["OUT_N1A2A", "North Outlet Three"]],
+        LOC_N1B1: [["OUT_N1B1A", "North Outlet Four"]],
+        LOC_N2A1: [["OUT_N2A1A", "North Outlet Five"]],
+        LOC_S1A1: [["OUT_S1A1A", "South Outlet One"]],
+        LOC_C1A1: [["OUT_C1A1A", "Central Outlet One"]],
+        LOC_E1A1: [["OUT_E1A1A", "East Outlet One"]]
+      }
+    };
+    const scopeState = {
+      company: "DEMO_A",
+      region: "ALL",
+      city: "ALL",
+      area: "ALL",
+      location: "ALL",
+      outlet: "ALL"
+    };
+    const contextState = {
+      engine: "HRMS",
+      module: "EMP",
+      component: "REGISTRATION",
+      role: "USER"
+    };
+    const contextChoices = {
+      engine: [
+        ["HRMS", "HRMS · current Pilot 2 domain"],
+        ["FIN", "Finance · planned"],
+        ["DM", "Data Management · planned"]
+      ],
+      role: [
+        ["COS_ADMIN", "COS Admin"],
+        ["COMPANY_ADMIN", "Company Admin"],
+        ["DOMAIN_ADMIN", "Domain Admin"],
+        ["USER", "User"]
+      ]
+    };
+    const multiFilterState = {
+      scope: Object.fromEntries(scopeOrder.map(level => [level, null])),
+      context: {
+        engine: null,
+        module: null,
+        component: null,
+        role: null,
+        item: null
+      }
+    };
+    const openMultiFilters = new Set();
+    const demoLayouts = {
+      "1": {
+        organizationLevels: scopeOrder,
+        topOrganizationLevels: scopeOrder,
+        sidebarOrganizationLevels: [],
+        secondContext: [],
+        secondItem: false,
+        sideContext: ["engine", "module", "component", "role"],
+        sideItem: true,
+        staticItem: false,
+        sidebar: true,
+        organizationExpandable: false,
+        workspaceExpandable: false,
+        itemExpandable: false,
+        topHeading: "Filters",
+        secondHeading: ""
+      },
+      "2": {
+        organizationLevels: scopeOrder.slice(0, 5),
+        topOrganizationLevels: scopeOrder.slice(0, 5),
+        sidebarOrganizationLevels: [],
+        secondContext: ["engine", "module", "component", "role"],
+        secondItem: true,
+        sideContext: [],
+        sideItem: false,
+        staticItem: false,
+        sidebar: false,
+        organizationExpandable: false,
+        workspaceExpandable: false,
+        itemExpandable: false,
+        topHeading: "Filters",
+        secondHeading: "Workspace Filter"
+      },
+      "3": {
+        organizationLevels: scopeOrder.slice(0, 5),
+        topOrganizationLevels: scopeOrder.slice(0, 5),
+        sidebarOrganizationLevels: [],
+        secondContext: ["engine", "module", "component", "role"],
+        secondItem: false,
+        sideContext: [],
+        sideItem: false,
+        staticItem: true,
+        sidebar: true,
+        organizationExpandable: false,
+        workspaceExpandable: false,
+        itemExpandable: false,
+        topHeading: "Filters",
+        secondHeading: "Workspace Filter"
+      },
+      "4": {
+        organizationLevels: scopeOrder.slice(0, 5),
+        topOrganizationLevels: scopeOrder.slice(0, 5),
+        sidebarOrganizationLevels: [],
+        secondContext: [],
+        secondItem: false,
+        sideContext: ["engine", "module", "component", "role"],
+        sideItem: false,
+        staticItem: true,
+        sidebar: true,
+        organizationExpandable: false,
+        workspaceExpandable: false,
+        itemExpandable: false,
+        topHeading: "Filters",
+        secondHeading: ""
+      },
+      "5": {
+        organizationLevels: scopeOrder.slice(0, 5),
+        topOrganizationLevels: [],
+        sidebarOrganizationLevels: scopeOrder.slice(0, 5),
+        secondContext: ["engine", "module", "component", "role"],
+        secondItem: true,
+        sideContext: [],
+        sideItem: false,
+        staticItem: false,
+        sidebar: true,
+        organizationExpandable: true,
+        workspaceExpandable: false,
+        itemExpandable: false,
+        topHeading: "",
+        secondHeading: "Workspace Filter"
+      },
+      "6": {
+        organizationLevels: scopeOrder.slice(0, 5),
+        topOrganizationLevels: [],
+        sidebarOrganizationLevels: scopeOrder.slice(0, 5),
+        secondContext: [],
+        secondItem: false,
+        sideContext: ["engine", "module", "component", "role"],
+        sideItem: false,
+        staticItem: true,
+        sidebar: true,
+        organizationExpandable: true,
+        workspaceExpandable: true,
+        itemExpandable: false,
+        topHeading: "",
+        secondHeading: ""
+      },
+      "7": {
+        organizationLevels: scopeOrder.slice(0, 5),
+        topOrganizationLevels: [],
+        sidebarOrganizationLevels: scopeOrder.slice(0, 5),
+        secondContext: [],
+        secondItem: false,
+        sideContext: ["engine", "module", "component", "role"],
+        sideItem: true,
+        staticItem: false,
+        sidebar: true,
+        organizationExpandable: true,
+        workspaceExpandable: true,
+        itemExpandable: true,
+        topHeading: "",
+        secondHeading: ""
+      },
+      "8": {
+        organizationLevels: scopeOrder.slice(0, 5),
+        topOrganizationLevels: [],
+        sidebarOrganizationLevels: scopeOrder.slice(0, 5),
+        secondContext: [],
+        secondItem: false,
+        sideContext: ["engine", "module", "component", "role"],
+        sideItem: true,
+        staticItem: false,
+        sidebar: true,
+        organizationExpandable: true,
+        workspaceExpandable: true,
+        itemExpandable: true,
+        multiSelect: true,
+        topHeading: "",
+        secondHeading: ""
+      }
+    };
+
+    let activeView = "dashboard";
+    let activeDemo = "1";
+    let toastTimer;
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    function setOptions(select, options, selectedValue) {
+      select.replaceChildren(...options.map(([value, label]) => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = label;
+        return option;
+      }));
+      if (selectedValue && options.some(([value]) => value === selectedValue)) {
+        select.value = selectedValue;
+      }
+    }
+
+    function availableScopeValues(level) {
+      if (level === "company") return [scopeState.company];
+      const parentLevel = scopeOrder[scopeOrder.indexOf(level) - 1];
+      const parentValues = scopeState[parentLevel] === "ALL"
+        ? availableScopeValues(parentLevel)
+        : [scopeState[parentLevel]];
+      return [...new Set(parentValues.flatMap(parent => (scopeChoices[level][parent] || []).map(([value]) => value)))];
+    }
+
+    function scopeOptionsFor(level) {
+      if (level === "company") return scopeChoices.company;
+      const parentLevel = scopeOrder[scopeOrder.indexOf(level) - 1];
+      const parentValues = scopeState[parentLevel] === "ALL"
+        ? availableScopeValues(parentLevel)
+        : [scopeState[parentLevel]];
+      const available = parentValues.flatMap(parent => scopeChoices[level][parent] || []);
+      const unique = [...new Map(available.map(([value, label]) => [value, [value, label]])).values()];
+      const plural = { region: "regions", city: "cities", area: "areas", location: "locations", outlet: "outlets" };
+      return [["ALL", `All ${plural[level]}`], ...unique];
+    }
+
+    function resetScopeBelow(level) {
+      const index = scopeOrder.indexOf(level);
+      scopeOrder.slice(index + 1).forEach(child => {
+        scopeState[child] = "ALL";
+      });
+    }
+
+    function appendSelectField(container, labelText, id, options, selectedValue, onChange) {
+      const field = document.createElement("div");
+      field.className = "field";
+      const label = document.createElement("label");
+      const select = document.createElement("select");
+      label.htmlFor = id;
+      label.textContent = labelText;
+      select.id = id;
+      select.setAttribute("aria-label", labelText);
+      setOptions(select, options, selectedValue);
+      select.addEventListener("change", () => onChange(select.value));
+      field.append(label, select);
+      container.append(field);
+      return select;
+    }
+
+    function selectedValuesFor(selection, options) {
+      return selection === null ? options.map(([value]) => value) : selection;
+    }
+
+    function selectionSummary(selection, options, allLabel) {
+      if (selection === null) return allLabel;
+      if (!selection.length) return "None selected";
+      const selectedLabels = options
+        .filter(([value]) => selection.includes(value))
+        .map(([, label]) => label);
+      return selectedLabels.length <= 2
+        ? selectedLabels.join(", ")
+        : `${selectedLabels.slice(0, 2).join(", ")} +${selectedLabels.length - 2}`;
+    }
+
+    function appendCheckboxFilter(container, labelText, id, options, selection, allLabel, onChange) {
+      const filter = document.createElement("details");
+      filter.className = "multi-filter";
+      filter.id = id;
+      filter.open = openMultiFilters.has(id);
+      filter.addEventListener("toggle", () => {
+        if (filter.open) openMultiFilters.add(id);
+        else openMultiFilters.delete(id);
+      });
+
+      const summary = document.createElement("summary");
+      const title = document.createElement("span");
+      title.className = "multi-filter-title";
+      title.textContent = labelText;
+      const value = document.createElement("span");
+      value.className = "multi-filter-value";
+      value.textContent = selectionSummary(selection, options, allLabel);
+      const summaryText = document.createElement("span");
+      summaryText.append(title, value);
+      summary.append(summaryText);
+
+      const optionList = document.createElement("div");
+      optionList.className = "multi-options";
+      const checkedValues = new Set(selectedValuesFor(selection, options));
+      const selectAllLabel = document.createElement("label");
+      selectAllLabel.className = "multi-option select-all";
+      const selectAll = document.createElement("input");
+      const allOptionsLabel = allLabel.replace(/^All /, "").toLowerCase();
+      selectAll.type = "checkbox";
+      selectAll.checked = selection === null;
+      selectAll.disabled = options.length === 0;
+      selectAll.setAttribute("aria-label", `Select all ${allOptionsLabel}`);
+      selectAll.addEventListener("change", () => onChange(selectAll.checked ? null : []));
+      selectAllLabel.append(selectAll, document.createTextNode(`Select all ${allOptionsLabel}`));
+      optionList.append(selectAllLabel);
+
+      options.forEach(([optionValue, optionLabel], index) => {
+        const optionLabelElement = document.createElement("label");
+        optionLabelElement.className = "multi-option";
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.value = optionValue;
+        checkbox.checked = checkedValues.has(optionValue);
+        checkbox.id = `${id}-option-${index}`;
+        checkbox.addEventListener("change", () => {
+          const nextSelection = new Set(selectedValuesFor(selection, options));
+          if (checkbox.checked) nextSelection.add(optionValue);
+          else nextSelection.delete(optionValue);
+          const nextValues = [...nextSelection];
+          onChange(nextValues.length === options.length ? null : nextValues);
+        });
+        optionLabelElement.append(checkbox, document.createTextNode(optionLabel));
+        optionList.append(optionLabelElement);
+      });
+
+      filter.append(summary, optionList);
+      container.append(filter);
+      return filter;
+    }
+
+    function availableMultiScopeValues(level) {
+      if (level === "company") return scopeChoices.company.map(([value]) => value);
+      const parentLevel = scopeOrder[scopeOrder.indexOf(level) - 1];
+      const parentSelection = multiFilterState.scope[parentLevel];
+      const parentValues = parentSelection === null
+        ? availableMultiScopeValues(parentLevel)
+        : parentSelection;
+      return [...new Set(parentValues.flatMap(parent =>
+        (scopeChoices[level][parent] || []).map(([value]) => value)
+      ))];
+    }
+
+    function multiScopeOptionsFor(level) {
+      if (level === "company") return scopeChoices.company;
+      const parentLevel = scopeOrder[scopeOrder.indexOf(level) - 1];
+      const parentSelection = multiFilterState.scope[parentLevel];
+      const parentValues = parentSelection === null
+        ? availableMultiScopeValues(parentLevel)
+        : parentSelection;
+      const available = parentValues.flatMap(parent => scopeChoices[level][parent] || []);
+      return [...new Map(available.map(([value, label]) => [value, [value, label]])).values()];
+    }
+
+    function multiContextOptionsFor(level) {
+      if (level === "engine") return contextChoices.engine;
+      if (level === "role") return contextChoices.role;
+      if (level === "module") {
+        const engines = selectedValuesFor(multiFilterState.context.engine, contextChoices.engine);
+        const modules = engines.flatMap(engine => modulesByEngine[engine] || []);
+        return [...new Map(modules.map(([value, label]) => [value, [value, label]])).values()];
+      }
+
+      const availableModules = multiContextOptionsFor("module");
+      const modules = selectedValuesFor(multiFilterState.context.module, availableModules);
+      const components = modules.flatMap(module => componentsByModule[module] || []);
+      return [...new Map(components.map(([value, label]) => [value, [value, label]])).values()];
+    }
+
+    function resetMultiScopeBelow(level) {
+      const index = scopeOrder.indexOf(level);
+      scopeOrder.slice(index + 1).forEach(child => {
+        multiFilterState.scope[child] = null;
+      });
+    }
+
+    function renderMultiScopeFields(container, levels) {
+      container.replaceChildren();
+      levels.forEach(level => {
+        const options = multiScopeOptionsFor(level);
+        const plural = {
+          company: "companies",
+          region: "regions",
+          city: "cities",
+          area: "areas",
+          location: "locations",
+          outlet: "outlets"
+        };
+        appendCheckboxFilter(
+          container,
+          scopeLabels[level],
+          `${container.id}-${level}`,
+          options,
+          multiFilterState.scope[level],
+          `All ${plural[level]}`,
+          selection => {
+            multiFilterState.scope[level] = selection;
+            resetMultiScopeBelow(level);
+            renderDemoLayout();
+            updateWorkspaceContext();
+          }
+        );
+      });
+    }
+
+    function renderMultiContextFields(container, levels) {
+      container.replaceChildren();
+      levels.forEach(level => {
+        const options = multiContextOptionsFor(level);
+        const allLabel = level === "role" ? "All roles" : `All ${level}s`;
+        appendCheckboxFilter(
+          container,
+          level.charAt(0).toUpperCase() + level.slice(1),
+          `${container.id}-${level}`,
+          options,
+          multiFilterState.context[level],
+          allLabel,
+          selection => {
+            multiFilterState.context[level] = selection;
+            if (level === "engine") {
+              multiFilterState.context.module = null;
+              multiFilterState.context.component = null;
+            } else if (level === "module") {
+              multiFilterState.context.component = null;
+            }
+            renderDemoLayout();
+            updateWorkspaceContext();
+          }
+        );
+      });
+    }
+
+    function contextOptionsFor(level) {
+      if (level === "engine") return contextChoices.engine;
+      if (level === "role") return contextChoices.role;
+      if (level === "module") return modulesByEngine[contextState.engine];
+      return componentsByModule[contextState.module];
+    }
+
+    function renderContextFields(container, levels) {
+      container.replaceChildren();
+      levels.forEach(level => {
+        appendSelectField(
+          container,
+          level.charAt(0).toUpperCase() + level.slice(1),
+          `${container.id}-${level}`,
+          contextOptionsFor(level),
+          contextState[level],
+          value => {
+            contextState[level] = value;
+            if (level === "engine") {
+              contextState.module = modulesByEngine[value][0][0];
+              contextState.component = componentsByModule[contextState.module][0][0];
+            } else if (level === "module") {
+              contextState.component = componentsByModule[value][0][0];
+            }
+            renderDemoLayout();
+            updateWorkspaceContext();
+          }
+        );
+      });
+    }
+
+    function renderItemFilter(container, id) {
+      const options = Object.entries(viewCopy).map(([value, [label]]) => [value, label]);
+      appendSelectField(container, "Item", id, options, activeView, setView).dataset.itemPicker = "true";
+    }
+
+    function renderMultiItemFilter(container, id) {
+      const options = Object.entries(viewCopy).map(([value, [label]]) => [value, label]);
+      appendCheckboxFilter(
+        container,
+        "Item",
+        id,
+        options,
+        multiFilterState.context.item,
+        "All items",
+        selection => {
+          multiFilterState.context.item = selection;
+          renderDemoLayout();
+        }
+      );
+    }
+
+    function updateScopeSummary() {
+      const config = demoLayouts[activeDemo];
+      if (config.multiSelect) {
+        const companyOptions = multiScopeOptionsFor("company");
+        const companyName = selectionSummary(multiFilterState.scope.company, companyOptions, "All companies");
+        const activeFilters = config.organizationLevels.slice(1)
+          .filter(level => multiFilterState.scope[level] !== null)
+          .map(level => `${scopeLabels[level]}: ${selectionSummary(
+            multiFilterState.scope[level],
+            multiScopeOptionsFor(level),
+            `All ${level}s`
+          )}`);
+        const summary = activeFilters.length
+          ? `${companyName} · ${activeFilters.join(" · ")}`
+          : `${companyName} · All selected levels`;
+        document.getElementById("scopeSummary").textContent = `Current scope: ${summary}`;
+        return;
+      }
+
+      const companyName = scopeChoices.company.find(([value]) => value === scopeState.company)[1];
+      const activeFilters = config.organizationLevels.slice(1)
+        .filter(level => scopeState[level] !== "ALL")
+        .map(level => `${scopeLabels[level]}: ${scopeOptionsFor(level).find(([value]) => value === scopeState[level])?.[1] || scopeState[level]}`);
+      const summary = activeFilters.length
+        ? `${companyName} · ${activeFilters.join(" · ")}`
+        : `${companyName} · All selected levels`;
+      document.getElementById("scopeSummary").textContent = `Current scope: ${summary}`;
+    }
+
+    function renderScopeFields(container, levels) {
+      container.replaceChildren();
+      levels.forEach(level => {
+        const options = scopeOptionsFor(level);
+        if (level !== "company" && !options.some(([value]) => value === scopeState[level])) {
+          scopeState[level] = "ALL";
+        }
+        appendSelectField(container, scopeLabels[level], `${container.id}-${level}`, options, scopeState[level], value => {
+          scopeState[level] = value;
+          resetScopeBelow(level);
+          renderDemoLayout();
+          updateWorkspaceContext();
+        });
+      });
+    }
+
+    function renderDemoLayout() {
+      const config = demoLayouts[activeDemo];
+      const appShell = document.getElementById("appShell");
+      const sidePanel = document.getElementById("sidePanel");
+      const sidebarFilters = document.getElementById("sidebarFilters");
+      const organizationGroup = document.getElementById("sidebarOrganizationGroup");
+      const workspaceGroup = document.getElementById("sidebarWorkspaceGroup");
+      const itemGroup = document.getElementById("sidebarItemGroup");
+      const sideNavigation = document.getElementById("sideNavigation");
+      const sideFields = document.getElementById("sidebarFilterFields");
+      const organizationFields = document.getElementById("sidebarOrganizationFields");
+      const itemFields = document.getElementById("sidebarItemFields");
+      const topScopeBar = document.getElementById("topScopeBar");
+      const secondScopeBar = document.getElementById("secondScopeBar");
+      const secondFields = document.getElementById("secondScopeFields");
+
+      appShell.classList.toggle("sidebar-collapsed", !config.sidebar);
+      appShell.dataset.demo = activeDemo;
+      sidePanel.hidden = !config.sidebar;
+      organizationGroup.hidden = config.sidebarOrganizationLevels.length === 0;
+      workspaceGroup.hidden = config.sideContext.length === 0;
+      itemGroup.hidden = !config.sideItem;
+      sidebarFilters.hidden = organizationGroup.hidden && workspaceGroup.hidden && itemGroup.hidden;
+      sideNavigation.hidden = !config.staticItem;
+      topScopeBar.hidden = config.topOrganizationLevels.length === 0;
+      document.getElementById("topScopeHeading").textContent = config.topHeading;
+      document.getElementById("secondScopeHeading").textContent = config.secondHeading;
+      secondScopeBar.hidden = config.secondContext.length === 0 && !config.secondItem;
+
+      if (config.multiSelect) {
+        renderMultiScopeFields(document.getElementById("topScopeFields"), config.topOrganizationLevels);
+        renderMultiScopeFields(organizationFields, config.sidebarOrganizationLevels);
+      } else {
+        renderScopeFields(document.getElementById("topScopeFields"), config.topOrganizationLevels);
+        renderScopeFields(organizationFields, config.sidebarOrganizationLevels);
+      }
+      sideFields.replaceChildren();
+      itemFields.replaceChildren();
+      if (config.multiSelect) renderMultiContextFields(sideFields, config.sideContext);
+      else renderContextFields(sideFields, config.sideContext);
+      if (config.sideItem) {
+        if (config.multiSelect) renderMultiItemFilter(itemFields, "sidebar-item-picker");
+        else renderItemFilter(itemFields, "sidebar-item-picker");
+      }
+
+      if (config.multiSelect) renderMultiContextFields(secondFields, config.secondContext);
+      else renderContextFields(secondFields, config.secondContext);
+      if (config.secondItem) {
+        if (config.multiSelect) renderMultiItemFilter(secondFields, "second-item-picker");
+        else renderItemFilter(secondFields, "second-item-picker");
+      }
+      updateScopeSummary();
+    }
+
+    function setDemoLayout(demo) {
+      if (!demoLayouts[demo]) return;
+      activeDemo = demo;
+      document.getElementById("demoPicker").value = demo;
+      const config = demoLayouts[demo];
+      [
+        ["sidebarOrganizationGroup", config.organizationExpandable],
+        ["sidebarWorkspaceGroup", config.workspaceExpandable],
+        ["sidebarItemGroup", config.itemExpandable]
+      ].forEach(([id, expandable]) => {
+        const group = document.getElementById(id);
+        group.dataset.collapsible = String(expandable);
+        group.open = !expandable;
+      });
+      if (!config.organizationLevels.includes("outlet")) scopeState.outlet = "ALL";
+      renderDemoLayout();
+      updateWorkspaceContext();
+    }
+
+    function updateWorkspaceContext() {
+      const company = scopeChoices.company.find(([value]) => value === scopeState.company)[1];
+      const engine = contextState.engine;
+      const module = contextState.module;
+      const component = componentsByModule[module].find(([value]) => value === contextState.component)[1];
+
+      document.getElementById("moduleCrumb").textContent =
+        `${company} / ${engine} / ${module} / ${component}`;
+      document.getElementById("eyebrow").textContent =
+        `${moduleNames[module]} · ${module}`;
+      document.getElementById("workspaceLabel").textContent =
+        demoLayouts[activeDemo].staticItem || demoLayouts[activeDemo].sideItem || demoLayouts[activeDemo].secondItem
+          ? "Item"
+          : `${module} · ${component}`;
+      document.getElementById("prototypeNotice").textContent = engine === "HRMS" && module === "EMP"
+        ? `Screen Demo ${activeDemo}: organizational hierarchy and employee details are synthetic.`
+        : `Screen Demo ${activeDemo}: shared workspace preview; module-specific content is not defined.`;
+      setView(activeView);
+    }
+
+    function setView(view) {
+      if (!screens[view]) return;
+      activeView = view;
+      const [title, subtitle, action] = viewCopy[view];
+      const isEmp = contextState.engine === "HRMS" && contextState.module === "EMP";
+      document.getElementById("pageTitle").textContent = title;
+      document.getElementById("viewCrumb").textContent = title;
+      document.getElementById("pageSubtitle").textContent = isEmp
+        ? subtitle
+        : `Shared ${title.toLowerCase()} workspace pattern; module-specific content is pending design.`;
+      document.getElementById("primaryAction").textContent = action;
+      document.getElementById("primaryAction").hidden = !isEmp;
+      document.querySelectorAll("[data-item-picker]").forEach(select => { select.value = view; });
+      document.getElementById("viewContent").innerHTML = isEmp
+        ? screens[view]
+        : `<div class="empty-note">${moduleNames[contextState.module]} · ${componentsByModule[contextState.module].find(([value]) => value === contextState.component)[1]}<br>Shared view layout preview only. Module-specific content is not defined in this demo.</div>`;
+      document.querySelectorAll(".nav-item").forEach(button => {
+        if (button.dataset.view === view) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
+      });
+      document.querySelectorAll("[data-goto]").forEach(button => {
+        button.addEventListener("click", () => setView(button.dataset.goto));
+      });
+      document.querySelectorAll("[data-toast]").forEach(button => {
+        button.addEventListener("click", () => showToast(button.dataset.toast));
+      });
+      const search = document.getElementById("dataSearch");
+      if (search) {
+        search.addEventListener("input", () => {
+          const query = search.value.toLowerCase();
+          document.querySelectorAll("#employeeTable tbody tr").forEach(row => {
+            row.hidden = !row.textContent.toLowerCase().includes(query);
+          });
+        });
+      }
+    }
+
+    document.getElementById("primaryAction").addEventListener("click", () => {
+      if (activeView === "dashboard" || activeView === "actions") setView("actions");
+      else showToast(`${viewCopy[activeView][2]} — demo only`);
+    });
+
+    document.getElementById("settingsButton").addEventListener("click", () => {
+      setView("settings");
+    });
+    document.getElementById("accountButton").addEventListener("click", () => showToast("Account menu — demo only."));
+    document.querySelectorAll(".sidebar-filter-card > summary").forEach(summary => {
+      summary.addEventListener("click", event => {
+        if (summary.parentElement.dataset.collapsible !== "true") event.preventDefault();
+      });
+    });
+    document.getElementById("demoPicker").addEventListener("change", event => setDemoLayout(event.target.value));
+    document.getElementById("themePicker").addEventListener("change", event => {
+      document.documentElement.dataset.theme = event.target.value;
+    });
+    document.querySelectorAll(".nav-item").forEach(button => {
+      button.addEventListener("click", () => setView(button.dataset.view));
+    });
+
+    setDemoLayout("1");
+  </script>
+</body>
+</html>
