@@ -218,3 +218,13 @@ The source `HRMS_DESIGN.md` and `EMP_DESIGN.md` are drafts. EMP design approval 
 - [Pilot 2 EMP design](../../../COS_Pilot_2/docs/HRMS/EMP_DESIGN.md)
 - [Pilot 2 project page](../../../COS_Pilot_2/docs/PROJECT.md)
 - MFC Brand Guideline: `G:\Shared drives\#MHL_Shared_Drive\99_MHL_WookBook_Archieve\02_MHL_Folder_Heavy_Data\15_Photos_&_Logos\01_Final_Logos\Brand Guideline\MFC - Brand Gudeline.pdf`
+
+## 9. Iteration 7 & Iteration 8 (Screen Demo 10 — Module-Level Compact Standard)
+
+- **Archives**:
+  - Iteration 7: `Backup/COS_Screen_7_Item_reorginazie.html`
+  - Iteration 8 (Active Pilot 2 Target): `COS_Screen_8_Module_Level_Compact.html` (**Screen Demo 10**)
+- **Module-Level Isolation**: Removed cross-module `Component` mixing; `Dashboard`, `Action`, `Review`, `Data` (`Data Fact`, `Standard Report`, `Custom Report`, `History`), and `Settings` operate strictly within the selected module.
+- **Compact Action Buttons**: Actions show compact labels first; clicking opens an operation prompt for `Add`, `Edit`, `Import`, `Download Template`, and `Export` (plus module engine steps where applicable).
+- **Add vs Edit Modal Rule**: `Add` never displays `Current value` or `View Block`; `Edit` displays user-input columns (`Field | Current value | New value`) above a collapsible `View Block` of calculated/read-only columns.
+- **Brand-Neutral Control Palette**: Buttons and pills use white/soft (`bg-white` / `bg-panel`) backgrounds with black text (`text-ink`) and `--theme-border` accents; dark theme color is reserved for sidebar/topbar chrome.

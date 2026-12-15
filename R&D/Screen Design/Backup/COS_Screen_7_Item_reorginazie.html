@@ -1,0 +1,3473 @@
+<!doctype html>
+<html lang="en" data-theme="blue">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>COS Screen 007 (Iteration 7) — Pilot 2 Workspace Demo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #000000;
+      --muted: #000000;
+      --line: #e6eaf0;
+      --paper: #ffffff;
+      --canvas: #f5f7fa;
+      --theme-primary: #4268d5;
+      --theme-on-primary: #ffffff;
+      --theme-panel: #4268d5;
+      --theme-panel-text: #ffffff;
+      --theme-hover: color-mix(in srgb, var(--theme-primary) 82%, #000000);
+      --theme-soft: color-mix(in srgb, var(--theme-primary) 8%, #ffffff);
+      --theme-tint: color-mix(in srgb, var(--theme-primary) 17%, #ffffff);
+      --theme-border: color-mix(in srgb, var(--theme-primary) 36%, #ffffff);
+      --theme-dark: var(--theme-panel);
+      --theme-dark-soft: color-mix(in srgb, var(--theme-dark) 88%, #ffffff);
+      --theme-success-text: color-mix(in srgb, var(--theme-primary) 12%, #14513e);
+      --theme-success-bg: color-mix(in srgb, var(--theme-primary) 8%, #d8eee5);
+      --theme-warning-text: color-mix(in srgb, var(--theme-primary) 12%, #704400);
+      --theme-warning-bg: color-mix(in srgb, var(--theme-primary) 7%, #fff0c2);
+      --theme-error-text: color-mix(in srgb, var(--theme-primary) 12%, #922626);
+      --theme-error-bg: color-mix(in srgb, var(--theme-primary) 7%, #ffe1df);
+      --theme-info-text: var(--theme-primary);
+      --theme-info-bg: var(--theme-soft);
+      --blue: var(--theme-primary);
+      --blue-soft: var(--theme-soft);
+      --green: var(--theme-primary);
+      --green-soft: var(--theme-success-bg);
+      --amber: var(--theme-warning-text);
+      --amber-soft: var(--theme-warning-bg);
+      --red: var(--theme-error-text);
+      --red-soft: var(--theme-error-bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    :root[data-theme="green"] {
+      --theme-primary: #238263;
+      --theme-panel: #238263;
+    }
+    :root[data-theme="orange"] {
+      --theme-primary: #F79421;
+      --theme-panel: #985300;
+    }
+    :root[data-theme="red"] {
+      --theme-primary: #C1282D;
+      --theme-panel: #C1282D;
+    }
+    :root[data-theme="brown"] {
+      --theme-primary: #2E1012;
+      --theme-panel: #2E1012;
+    }
+    :root[data-theme="teal"] {
+      --theme-primary: #0F766E;
+      --theme-panel: #0F766E;
+    }
+    :root[data-theme="navy"] {
+      --theme-primary: #1D3557;
+      --theme-panel: #1D3557;
+    }
+    :root[data-theme="indigo"] {
+      --theme-primary: #4F46E5;
+      --theme-panel: #4F46E5;
+    }
+    :root[data-theme="purple"] {
+      --theme-primary: #6D28D9;
+      --theme-panel: #6D28D9;
+    }
+    :root[data-theme="plum"] {
+      --theme-primary: #7E2D63;
+      --theme-panel: #7E2D63;
+    }
+    :root[data-theme="burgundy"] {
+      --theme-primary: #7F1D2D;
+      --theme-panel: #7F1D2D;
+    }
+    :root[data-theme="forest"] {
+      --theme-primary: #286749;
+      --theme-panel: #286749;
+    }
+    :root[data-theme="olive"] {
+      --theme-primary: #65712D;
+      --theme-panel: #65712D;
+    }
+    :root[data-theme="aqua"] {
+      --theme-primary: #087E8B;
+      --theme-panel: #087E8B;
+    }
+    :root[data-theme="gold"] {
+      --theme-primary: #9A6700;
+      --theme-panel: #9A6700;
+    }
+    :root[data-theme="charcoal"] {
+      --theme-primary: #303844;
+      --theme-panel: #303844;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--ink);
+      background: var(--canvas);
+      font-size: 14px;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--theme-tint);
+      outline-offset: 2px;
+    }
+
+    .app {
+      --sidebar-width: 248px;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    }
+
+    .app.sidebar-collapsed {
+      --sidebar-width: 0px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 24px 16px;
+      border-right: 2px solid var(--theme-border);
+      color: var(--theme-panel-text);
+      background: var(--theme-panel);
+    }
+
+    .sidebar[hidden], .scope-bar[hidden], .sidebar-filter-stack[hidden], .sidebar-filter-card[hidden] { display: none; }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 0 8px;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border-radius: 11px;
+      color: var(--theme-on-primary);
+      background: var(--theme-panel);
+      font-weight: 800;
+      letter-spacing: -.04em;
+    }
+
+    .brand strong, .brand span { display: block; }
+    .brand strong { font-size: 16px; }
+    .brand span { margin-top: 3px; color: var(--theme-panel-text); font-size: 12px; }
+
+    .nav-label {
+      margin: 0 10px 8px;
+      color: var(--theme-panel-text);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .nav-list {
+      display: grid;
+      gap: 5px;
+    }
+
+    .nav-item {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 0;
+      border-radius: 9px;
+      color: var(--theme-panel-text);
+      background: transparent;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .nav-item:hover { background: color-mix(in srgb, var(--theme-panel-text) 14%, transparent); }
+    .nav-item[aria-current="page"] {
+      color: var(--theme-on-primary);
+      background: var(--theme-panel);
+      box-shadow: inset 3px 0 var(--theme-tint);
+    }
+
+    .nav-item[aria-current="page"] .nav-icon { color: var(--theme-on-primary); }
+
+    .nav-icon {
+      width: 20px;
+      color: var(--theme-panel-text);
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .main { min-width: 0; }
+
+    .topbar {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      min-height: 72px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 32px;
+      color: var(--theme-panel-text);
+      background: var(--theme-panel);
+    }
+
+    .topbar::after {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: calc(-1 * var(--sidebar-width));
+      height: 4px;
+      background: var(--theme-border);
+      content: "";
+      pointer-events: none;
+    }
+
+    .crumb {
+      color: var(--theme-panel-text);
+      font-size: 13px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .demo-tools { display: flex; align-items: center; gap: 8px; }
+
+    .demo-tool {
+      display: grid;
+      gap: 3px;
+      color: var(--theme-panel-text);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .demo-tool select {
+      min-height: 34px;
+      max-width: 180px;
+      padding: 0 9px;
+      border: 1px solid var(--theme-border);
+      border-radius: 8px;
+      color: var(--ink);
+      background: #fff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .icon-button, .avatar {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border: 1px solid var(--theme-border);
+      border-radius: 10px;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .icon-button:hover, .avatar:hover { background: var(--theme-soft); }
+
+    .avatar {
+      border: 1px solid var(--theme-border);
+      border-radius: 50%;
+      color: var(--ink);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .content {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 30px 32px 48px;
+    }
+
+    .page-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      margin-bottom: 7px;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(24px, 3vw, 30px);
+      letter-spacing: -.035em;
+    }
+
+    .subheading {
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 38px;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 0 13px;
+      border: 1px solid var(--theme-border);
+      border-radius: 9px;
+      color: var(--ink);
+      background: #fff;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .button:hover { background: var(--theme-soft); }
+    .button.primary {
+      border-color: var(--theme-border);
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .button.primary:hover { background: var(--theme-soft); }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .stats {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-bottom: 18px;
+    }
+
+    .two-col { grid-template-columns: minmax(0, 1.35fr) minmax(280px, .85fr); }
+    .three-col { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .card {
+      min-width: 0;
+      padding: 19px;
+      border: 1px solid var(--theme-border);
+      border-radius: 14px;
+      background: var(--paper);
+      box-shadow: 0 2px 6px rgba(27, 45, 70, .025);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .stat-value {
+      margin-top: 10px;
+      font-size: 28px;
+      font-weight: 750;
+      letter-spacing: -.04em;
+    }
+
+    .stat-foot {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .stat-foot .good { color: var(--ink); font-weight: 700; }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: -.01em;
+    }
+
+    .small-link {
+      min-height: 34px;
+      padding: 0 9px;
+      border: 1px solid var(--theme-border);
+      border-radius: 7px;
+      color: var(--ink);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .small-link:hover { background: var(--theme-soft); }
+
+    .task-list, .report-list, .action-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .task-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-top: 1px solid #eef0f4;
+    }
+
+    .task-row:first-child { border-top: 0; }
+    .task-row strong, .task-row span { display: block; }
+    .task-row strong { font-size: 13px; }
+    .task-row span { margin-top: 4px; color: var(--muted); font-size: 12px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 8px;
+      border-radius: 20px;
+      color: var(--ink);
+      background: var(--theme-soft);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .badge.pending { color: var(--ink); background: var(--theme-warning-bg); }
+    .badge.ok { color: var(--ink); background: var(--theme-success-bg); }
+    .badge.alert { color: var(--ink); background: var(--theme-error-bg); }
+    .badge.info { color: var(--ink); background: var(--theme-info-bg); }
+
+    .shortcut {
+      display: flex;
+      min-height: 92px;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 15px;
+      border: 1px solid var(--theme-border);
+      border-radius: 12px;
+      color: var(--ink);
+      background: #fff;
+      text-align: left;
+    }
+
+    .shortcut:hover { background: var(--theme-soft); }
+
+    .shortcut-icon {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid var(--theme-border);
+      border-radius: 10px;
+      color: var(--ink);
+      background: #fff;
+      font-weight: 800;
+    }
+
+    .shortcut strong, .shortcut span { display: block; }
+    .shortcut strong { margin-top: 1px; font-size: 14px; }
+    .shortcut span { margin-top: 5px; color: var(--muted); font-size: 12px; line-height: 1.4; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .search {
+      min-width: 210px;
+      flex: 1;
+      min-height: 38px;
+      padding: 0 12px;
+      border: 1px solid var(--theme-border);
+      border-radius: 9px;
+      outline: none;
+      background: white;
+    }
+
+    .search:focus, select:focus, input:focus { border-color: var(--theme-border); outline: 3px solid var(--theme-tint); }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--theme-border);
+      border-radius: 11px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--theme-border);
+      font-size: 13px;
+    }
+
+    th {
+      color: var(--ink);
+      background: var(--theme-soft);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+    td strong { font-weight: 700; }
+
+    .row-action {
+      padding: 5px 9px;
+      border: 1px solid var(--theme-border);
+      border-radius: 7px;
+      color: var(--ink);
+      background: #fff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .empty-note {
+      padding: 30px;
+      border: 1px dashed var(--theme-border);
+      border-radius: 12px;
+      color: var(--muted);
+      background: #fff;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .report-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 0;
+      border-top: 1px solid #eef0f4;
+    }
+
+    .report-item:first-child { border-top: 0; }
+    .report-item strong, .report-item span { display: block; }
+    .report-item strong { font-size: 13px; }
+    .report-item span { margin-top: 4px; color: var(--muted); font-size: 12px; }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      min-height: 39px;
+      padding: 0 10px;
+      border: 1px solid var(--theme-border);
+      border-radius: 8px;
+      color: var(--ink);
+      background: white;
+    }
+
+    .field-help {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .notice {
+      margin-bottom: 18px;
+      padding: 11px 14px;
+      border: 1px solid var(--theme-border);
+      border-radius: 10px;
+      color: var(--ink);
+      background: var(--theme-soft);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .scope-bar {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      align-items: center;
+      gap: 12px 18px;
+      padding: 13px 30px 12px;
+      border-top: 4px solid var(--theme-border);
+      border-bottom: 2px solid var(--theme-border);
+      background: var(--theme-soft);
+    }
+
+    .scope-bar.secondary {
+      border-top: 2px solid var(--theme-border);
+      border-left: 4px solid var(--theme-border);
+      background: var(--theme-soft);
+    }
+
+    .scope-heading {
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .scope-fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .app[data-demo="1"] #topScopeFields { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+    .scope-fields .field label {
+      color: var(--ink);
+      font-size: 12px;
+    }
+
+    .scope-fields .field select {
+      min-height: 35px;
+      border: 1px solid var(--theme-border);
+      border-radius: 8px;
+      color: var(--ink);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 400;
+    }
+
+    .scope-fields .field select:hover,
+    .sidebar-fields .field select:hover,
+    .demo-tool select:hover { border-color: var(--theme-border); }
+
+    .scope-summary {
+      grid-column: 2;
+      margin: 0;
+      color: var(--ink);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .sidebar-filter-stack { display: grid; gap: 12px; }
+
+    .sidebar-filter-card {
+      overflow: hidden;
+      border: 1px solid var(--theme-border);
+      border-radius: 11px;
+      color: var(--ink);
+      background: var(--theme-soft);
+    }
+
+    .sidebar-filter-card summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      list-style: none;
+      text-transform: uppercase;
+    }
+
+    .sidebar-filter-card[data-collapsible="false"] summary { cursor: default; }
+    .sidebar-filter-card[data-collapsible="false"] summary::after { display: none; }
+    .sidebar-filter-card summary::-webkit-details-marker { display: none; }
+    .sidebar-filter-card summary::after {
+      color: var(--ink);
+      content: "+";
+      font-size: 15px;
+      line-height: 1;
+    }
+    .sidebar-filter-card[open] summary { border-bottom: 1px solid var(--theme-border); }
+    .sidebar-filter-card[open] summary::after { content: "-"; }
+
+    .sidebar-fields {
+      display: grid;
+      gap: 10px;
+      padding: 10px 11px 12px;
+    }
+
+    .sidebar-fields .field label {
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .sidebar-fields .field select {
+      width: 100%;
+      min-height: 36px;
+      padding: 0 9px;
+      border: 1px solid var(--theme-border);
+      border-radius: 8px;
+      color: var(--ink);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 400;
+    }
+
+    .multi-filter {
+      min-width: 0;
+      border: 1px solid var(--theme-border);
+      border-radius: 8px;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .multi-filter > summary {
+      display: flex;
+      min-height: 47px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .multi-filter > summary::-webkit-details-marker { display: none; }
+    .multi-filter > summary::after {
+      flex: 0 0 auto;
+      color: var(--ink);
+      content: "+";
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .multi-filter[open] > summary { border-bottom: 1px solid var(--theme-border); }
+    .multi-filter[open] > summary::after { content: "-"; }
+    .multi-filter-title, .multi-filter-value { display: block; min-width: 0; }
+    .multi-filter-title { color: var(--ink); font-size: 12px; font-weight: 800; }
+    .multi-filter-value {
+      overflow: hidden;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 400;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .multi-options {
+      display: grid;
+      max-height: 210px;
+      gap: 2px;
+      overflow-y: auto;
+      padding: 5px;
+      background: #fff;
+    }
+
+    .multi-option {
+      display: flex;
+      min-height: 32px;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 7px;
+      border-radius: 5px;
+      color: var(--ink);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.3;
+    }
+
+    .multi-option:hover { background: var(--theme-soft); }
+    .multi-option.select-all { border-bottom: 1px solid var(--theme-border); font-weight: 800; }
+    .multi-option input {
+      width: 15px;
+      height: 15px;
+      flex: 0 0 auto;
+      margin: 0;
+      border: 1px solid var(--theme-border);
+      accent-color: var(--theme-primary);
+    }
+
+    .settings-content {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .settings-card {
+      padding: 15px;
+      border: 1px solid var(--theme-border);
+      border-radius: 11px;
+      background: #fff;
+    }
+
+    .settings-card strong { display: block; font-size: 14px; }
+    .settings-card span { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; line-height: 1.45; }
+
+    .empty-note {
+      min-height: 100px;
+      display: grid;
+      align-content: center;
+      gap: 6px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 4;
+      padding: 12px 16px;
+      border-radius: 10px;
+      color: white;
+      background: var(--theme-dark);
+      box-shadow: 0 8px 24px rgba(23, 40, 62, .2);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity .18s ease, transform .18s ease;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .footnote {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 1200px) {
+      .sidebar-filter-stack { padding-top: 38px; }
+    }
+
+    @media (max-width: 980px) {
+      .app { --sidebar-width: 220px; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); }
+      .sidebar { padding: 18px 12px; }
+      .topbar { padding-right: 22px; padding-left: 22px; }
+      .scope-bar { grid-template-columns: 72px minmax(0, 1fr); padding-right: 22px; padding-left: 22px; }
+      .app[data-demo="1"] #topScopeFields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      .app { --sidebar-width: 0px; display: block; }
+      .app.sidebar-collapsed { --sidebar-width: 0px; display: block; }
+      .sidebar { gap: 14px; padding: 14px; }
+      .nav-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-label { margin-top: 2px; }
+      .topbar { min-height: 60px; align-items: flex-start; flex-direction: column; padding: 12px 14px; }
+      .top-actions { width: 100%; justify-content: space-between; }
+      .demo-tools { gap: 6px; }
+      .demo-tool select { max-width: 130px; }
+      .scope-bar { grid-template-columns: 1fr; padding: 12px 14px; }
+      .scope-bar.secondary { border-left: 0; border-top: 3px solid var(--theme-border); }
+      .scope-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .app[data-demo="1"] #topScopeFields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .scope-summary { grid-column: 1; }
+      .page-heading { align-items: stretch; flex-direction: column; margin-bottom: 18px; }
+      .page-heading .button { align-self: flex-start; }
+      .field-grid, .grid.two-col, .grid.three-col { grid-template-columns: 1fr; }
+      .toolbar { flex-wrap: wrap; }
+      .toolbar .search { min-width: 100%; }
+      .settings-content { grid-template-columns: 1fr; }
+    }
+
+    /* Demo 9 · 5-Item Workspace additions */
+    .subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--theme-border);
+    }
+
+    .subtab {
+      min-height: 36px;
+      padding: 0 13px;
+      border: 1px solid var(--theme-border);
+      border-radius: 9px;
+      color: var(--ink);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .subtab:hover { background: var(--theme-soft); }
+    .subtab[aria-selected="true"] {
+      border-color: var(--theme-primary);
+      background: var(--theme-soft);
+      box-shadow: inset 0 -2px 0 var(--theme-primary);
+      font-weight: 800;
+    }
+
+    .action-section-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .action-btn-card {
+      display: grid;
+      gap: 6px;
+      padding: 14px;
+      border: 1px solid var(--theme-border);
+      border-radius: 12px;
+      color: var(--ink);
+      background: #fff;
+      text-align: left;
+    }
+
+    .action-btn-card:hover { background: var(--theme-soft); }
+    .action-btn-card.selected {
+      border-color: var(--theme-primary);
+      background: var(--theme-soft);
+      box-shadow: inset 3px 0 0 var(--theme-primary);
+    }
+    .action-btn-card strong { font-size: 14px; }
+    .action-btn-card span { color: var(--muted); font-size: 12px; line-height: 1.4; }
+    .action-btn-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .pill-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border: 1px solid var(--theme-border);
+      border-radius: 999px;
+      color: var(--ink);
+      background: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .pill-chip.soft { background: var(--theme-soft); }
+
+    .btn-group-3 {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .button.muted-policy {
+      opacity: .72;
+      border-style: dashed;
+    }
+
+    .split-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .fav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .fav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 12px;
+      border: 1px solid var(--theme-border);
+      border-radius: 10px;
+      color: var(--ink);
+      background: #fff;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .fav-link:hover { background: var(--theme-soft); }
+
+    .parent-check-box {
+      margin-top: 14px;
+      padding: 14px;
+      border: 1px solid var(--theme-border);
+      border-radius: 11px;
+      background: var(--theme-soft);
+    }
+
+    .parent-check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .parent-check-item {
+      padding: 10px 12px;
+      border: 1px solid var(--theme-border);
+      border-radius: 9px;
+      background: #fff;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(15, 23, 42, .46);
+    }
+
+    .modal-backdrop[hidden] { display: none; }
+
+    .modal {
+      width: min(860px, 100%);
+      max-height: 90vh;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      overflow: hidden;
+      border: 1px solid var(--theme-border);
+      border-radius: 14px;
+      color: var(--ink);
+      background: #fff;
+      box-shadow: 0 22px 48px rgba(15, 23, 42, .25);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--theme-border);
+      background: var(--theme-soft);
+    }
+
+    .modal-head h2 { font-size: 17px; }
+    .modal-body {
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .modal-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--theme-border);
+      background: var(--theme-soft);
+    }
+
+    .edit-block, .view-block {
+      border: 1px solid var(--theme-border);
+      border-radius: 11px;
+      overflow: hidden;
+    }
+
+    .block-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--theme-border);
+      background: var(--theme-soft);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .row-edit-grid {
+      display: grid;
+      grid-template-columns: minmax(150px, 1.1fr) minmax(130px, 1fr) minmax(170px, 1.2fr);
+      gap: 8px 12px;
+      align-items: center;
+      padding: 12px 14px;
+      border-top: 1px solid #eef0f4;
+      font-size: 13px;
+    }
+
+    .row-edit-grid.header {
+      border-top: 0;
+      background: #fafbfd;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .row-edit-grid.changed { background: var(--theme-warning-bg); }
+    .row-edit-grid input, .row-edit-grid select {
+      width: 100%;
+      min-height: 34px;
+      padding: 0 9px;
+      border: 1px solid var(--theme-border);
+      border-radius: 7px;
+      color: var(--ink);
+      background: #fff;
+      font-size: 13px;
+    }
+
+    .view-block-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      padding: 12px 14px;
+      background: #fafbfd;
+    }
+
+    .view-kv {
+      padding: 8px 10px;
+      border: 1px solid var(--theme-border);
+      border-radius: 8px;
+      background: #fff;
+      font-size: 12px;
+    }
+    .view-kv span { display: block; color: var(--muted); font-size: 11px; font-weight: 700; }
+    .view-kv strong { display: block; margin-top: 3px; font-size: 13px; }
+
+    .action-choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+    }
+
+    .action-choice-btn {
+      display: grid;
+      gap: 4px;
+      padding: 13px 12px;
+      border: 1px solid var(--theme-border);
+      border-radius: 10px;
+      color: var(--ink);
+      background: #fff;
+      text-align: left;
+    }
+    .action-choice-btn:hover { background: var(--theme-soft); border-color: var(--theme-primary); }
+    .action-choice-btn strong { font-size: 14px; }
+    .action-choice-btn span { font-size: 11px; color: var(--muted); }
+
+    @media (max-width: 680px) {
+      .row-edit-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="appShell">
+    <aside class="sidebar" id="sidePanel" aria-label="Application navigation">
+      <div class="brand">
+        <div class="brand-mark">C</div>
+        <div><strong>COS Pilot 2</strong><span>People operations</span></div>
+      </div>
+
+      <div class="sidebar-filter-stack" id="sidebarFilters" hidden>
+        <details class="sidebar-filter-card" id="sidebarOrganizationGroup" hidden>
+          <summary>Organization Filter</summary>
+          <div class="sidebar-fields" id="sidebarOrganizationFields"></div>
+        </details>
+        <details class="sidebar-filter-card" id="sidebarWorkspaceGroup" open hidden>
+          <summary>Workspace Filter</summary>
+          <div class="sidebar-fields" id="sidebarFilterFields"></div>
+        </details>
+        <details class="sidebar-filter-card" id="sidebarItemGroup" open hidden>
+          <summary>Item filter</summary>
+          <div class="sidebar-fields" id="sidebarItemFields"></div>
+        </details>
+      </div>
+
+      <div id="sideNavigation">
+        <p class="nav-label" id="workspaceLabel">EMP · Registration</p>
+        <nav class="nav-list" aria-label="Workspace views">
+          <button class="nav-item" data-view="dashboard" aria-current="page"><span class="nav-icon">◫</span><span>Dashboard</span></button>
+          <button class="nav-item" data-view="actions"><span class="nav-icon">＋</span><span>Actions</span></button>
+          <button class="nav-item" data-view="review"><span class="nav-icon">◷</span><span>Review</span></button>
+          <button class="nav-item" data-view="data"><span class="nav-icon">▤</span><span>Data</span></button>
+          <button class="nav-item" data-view="reports"><span class="nav-icon">▥</span><span>Reports</span></button>
+          <button class="nav-item" data-view="custom"><span class="nav-icon">⚙</span><span>Custom reports</span></button>
+          <button class="nav-item" data-view="history"><span class="nav-icon">↺</span><span>History</span></button>
+          <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span><span>Settings</span></button>
+        </nav>
+      </div>
+
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="crumb"><span id="moduleCrumb">Demo Company A / HRMS / EMP / Registration</span> &nbsp;›&nbsp; <strong id="viewCrumb">Dashboard</strong></div>
+        <div class="top-actions">
+          <div class="demo-tools" aria-label="Demo and theme selection">
+            <label class="demo-tool" for="demoPicker">Screen demo
+              <select id="demoPicker" aria-label="Select screen demo">
+                <option value="1">Screen Demo 1</option>
+                <option value="2">Screen Demo 2</option>
+                <option value="3">Screen Demo 3</option>
+                <option value="4">Screen Demo 4</option>
+                <option value="5">Screen Demo 5</option>
+                <option value="6">Screen Demo 6</option>
+                <option value="7">Screen Demo 7 · Preferred</option>
+                <option value="8">Screen Demo 8 · Checkboxes</option>
+                <option value="9">Screen Demo 9 · 5-Item Workspace</option>
+              </select>
+            </label>
+            <label class="demo-tool" for="themePicker">Theme
+              <select id="themePicker" aria-label="Select theme">
+                <option value="blue">COS Blue</option>
+                <option value="green">COS Green</option>
+                <option value="orange">MFC Orange</option>
+                <option value="red">MFC Red</option>
+                <option value="brown">MFC Brown</option>
+                <option value="teal">Teal</option>
+                <option value="navy">Navy</option>
+                <option value="indigo">Indigo</option>
+                <option value="purple">Purple</option>
+                <option value="plum">Plum</option>
+                <option value="burgundy">Burgundy</option>
+                <option value="forest">Forest</option>
+                <option value="olive">Olive</option>
+                <option value="aqua">Aqua</option>
+                <option value="gold">Gold</option>
+                <option value="charcoal">Charcoal</option>
+              </select>
+            </label>
+          </div>
+          <button class="icon-button" id="settingsButton" aria-label="Open settings" title="Settings">⚙</button>
+          <button class="icon-button" id="notificationsButton" aria-label="Notifications" title="Notifications">♧</button>
+          <button class="avatar" id="accountButton" aria-label="Open account" title="Account">DU</button>
+        </div>
+      </header>
+
+      <section class="scope-bar" id="topScopeBar" aria-label="Top bar organization filters">
+        <div class="scope-heading" id="topScopeHeading">Filters</div>
+        <div class="scope-fields" id="topScopeFields"></div>
+        <p class="scope-summary" id="scopeSummary">Current scope: Demo Company A</p>
+      </section>
+
+      <section class="scope-bar secondary" id="secondScopeBar" aria-label="Top bar 2 workspace filters" hidden>
+        <div class="scope-heading" id="secondScopeHeading">Workspace</div>
+        <div class="scope-fields" id="secondScopeFields"></div>
+      </section>
+
+      <div class="content">
+        <div id="prototypeNotice" class="notice">
+          Prototype only. Use Screen Demo to compare placements and Theme to preview themes. All labels and data are synthetic.
+        </div>
+
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow" id="eyebrow">EMPLOYEE MANAGEMENT · EMP</div>
+            <h1 id="pageTitle">Dashboard</h1>
+            <p class="subheading" id="pageSubtitle">A quick view of employee records and work that needs attention.</p>
+          </div>
+          <button class="button primary" id="primaryAction">＋ Add employee</button>
+        </div>
+
+        <section id="viewContent" aria-live="polite"></section>
+        <p class="footnote">Visual concept only. Screen filters demonstrate layout and state; they do not query or change real records. Pilot 2 HRMS shared design and EMP design are drafts.</p>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="demoModalBackdrop" hidden role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow" id="demoModalEyebrow" style="margin-bottom:3px">MODAL</div>
+          <h2 id="demoModalTitle">Dialog</h2>
+        </div>
+        <button class="icon-button" id="demoModalClose" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body" id="demoModalBody"></div>
+      <div class="modal-foot" id="demoModalFoot"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const viewCopy = {
+      dashboard: ["Dashboard", "A quick view of employee records and work that needs attention.", "＋ Add employee"],
+      actions: ["Actions", "Start a guided task or make a permitted change.", "＋ New action"],
+      review: ["Review", "Review pending changes and data checks before they affect the records.", "Open review queue"],
+      data: ["Data", "Browse registered employee data. Edit a row through its field-and-value form.", "＋ Add record"],
+      reports: ["Reports", "Run standard employee reports and review the resulting lists.", "Run report"],
+      custom: ["Custom reports", "Choose fields and conditions, then run or save a private report.", "＋ Build report"],
+      history: ["History", "See field-level changes with actor, time, reason and batch.", "Export history"],
+      settings: ["Settings", "Review settings for the selected module and organizational scope.", "Save settings"]
+    };
+
+    const screens = {
+      dashboard: `
+        <div class="grid stats">
+          <article class="card"><div class="stat-label">Active employees</div><div class="stat-value">248</div><div class="stat-foot"><span class="good">↑ 4</span> this month</div></article>
+          <article class="card"><div class="stat-label">Open ID maps</div><div class="stat-value">236</div><div class="stat-foot">12 records need a map</div></article>
+          <article class="card"><div class="stat-label">Pending review</div><div class="stat-value">08</div><div class="stat-foot">Changes awaiting approval</div></article>
+          <article class="card"><div class="stat-label">Data checks</div><div class="stat-value">03</div><div class="stat-foot">Items need attention</div></article>
+        </div>
+        <div class="grid two-col">
+          <article class="card">
+            <div class="card-title-row"><h2>Work needing attention</h2><button class="small-link" data-goto="review">View review queue →</button></div>
+            <div class="task-list">
+              <div class="task-row"><div><strong>New employee changes</strong><span>5 changes waiting for an HR manager</span></div><span class="badge pending">Pending</span></div>
+              <div class="task-row"><div><strong>ID map checks</strong><span>2 rows have an external name mismatch</span></div><span class="badge alert">Needs review</span></div>
+              <div class="task-row"><div><strong>Missing joining dates</strong><span>3 employee records need a date source</span></div><span class="badge info">Data check</span></div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-title-row"><h2>Quick actions</h2><span class="badge">EMP</span></div>
+            <div class="action-list">
+              <button class="shortcut" data-goto="actions"><span class="shortcut-icon">＋</span><span><strong>Register employee</strong><span>Create a new employee record</span></span></button>
+              <button class="shortcut" data-goto="actions"><span class="shortcut-icon">⇧</span><span><strong>Import employee details</strong><span>Load a file and review its checks</span></span></button>
+              <button class="shortcut" data-goto="reports"><span class="shortcut-icon">▥</span><span><strong>Open a report</strong><span>Find missing or incomplete records</span></span></button>
+            </div>
+          </article>
+        </div>`,
+
+      actions: `
+        <div class="grid three-col">
+          <button class="shortcut" data-toast="Employee registration flow opened in demo mode."><span class="shortcut-icon">＋</span><span><strong>Register employee</strong><span>Enter initial identity details and submit for approval.</span></span></button>
+          <button class="shortcut" data-toast="Import preview opened in demo mode."><span class="shortcut-icon">⇧</span><span><strong>Import data</strong><span>Select a file, preview rows, validate, then submit.</span></span></button>
+          <button class="shortcut" data-toast="ID map change flow opened in demo mode."><span class="shortcut-icon">↔</span><span><strong>Change an ID map</strong><span>Set an effective date and check for overlap.</span></span></button>
+          <button class="shortcut" data-toast="Employee details flow opened in demo mode."><span class="shortcut-icon">▤</span><span><strong>Update employee details</strong><span>Use the row editor; sensitive fields remain masked by role.</span></span></button>
+          <button class="shortcut" data-toast="This action is a visual placeholder."><span class="shortcut-icon">✓</span><span><strong>Run data checks</strong><span>Find incomplete or inconsistent records.</span></span></button>
+          <button class="shortcut" data-goto="reports"><span class="shortcut-icon">▥</span><span><strong>Run a standard report</strong><span>Open predefined employee reports.</span></span></button>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <div class="card-title-row"><h2>Action flow</h2><span class="badge info">Example</span></div>
+          <div class="task-list">
+            <div class="task-row"><div><strong>1 · Choose the task</strong><span>Registration, import, ID map change or details update</span></div><span class="badge">Start</span></div>
+            <div class="task-row"><div><strong>2 · Enter or preview data</strong><span>Show validation and explain any blocked fields</span></div><span class="badge">Check</span></div>
+            <div class="task-row"><div><strong>3 · Submit for decision</strong><span>Pending changes do not affect facts until approved</span></div><span class="badge pending">Approval</span></div>
+          </div>
+        </div>`,
+
+      review: `
+        <div class="grid stats">
+          <article class="card"><div class="stat-label">Waiting for approval</div><div class="stat-value">05</div><div class="stat-foot">Submitted by HR executives</div></article>
+          <article class="card"><div class="stat-label">Data checks</div><div class="stat-value">02</div><div class="stat-foot">Need owner or HR review</div></article>
+          <article class="card"><div class="stat-label">Ready to resolve</div><div class="stat-value">01</div><div class="stat-foot">No change applied yet</div></article>
+          <article class="card"><div class="stat-label">Approved today</div><div class="stat-value">04</div><div class="stat-foot">Recorded in history</div></article>
+        </div>
+        <article class="card">
+          <div class="card-title-row"><h2>Review queue</h2><span class="badge pending">8 items</span></div>
+          <div class="toolbar"><input class="search" aria-label="Search review queue" placeholder="Search task or employee ID"><select aria-label="Filter review status"><option>All statuses</option><option>Pending approval</option><option>Needs attention</option></select><button class="button">Date range</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Item</th><th>Employee</th><th>Submitted</th><th>Reason</th><th>Status</th><th></th></tr></thead><tbody>
+            <tr><td><strong>Employee details</strong></td><td>Employee 9001</td><td>14-Dec-2026</td><td>New record</td><td><span class="badge pending">Pending approval</span></td><td><button class="row-action" data-toast="Review detail opened in demo mode.">Review</button></td></tr>
+            <tr><td><strong>ID map change</strong></td><td>Employee 9002</td><td>14-Dec-2026</td><td>External ID updated</td><td><span class="badge pending">Pending approval</span></td><td><button class="row-action" data-toast="Review detail opened in demo mode.">Review</button></td></tr>
+            <tr><td><strong>Import check</strong></td><td>Employee 9003</td><td>13-Dec-2026</td><td>Start date missing</td><td><span class="badge alert">Needs attention</span></td><td><button class="row-action" data-toast="Review detail opened in demo mode.">Review</button></td></tr>
+          </tbody></table></div>
+        </article>`,
+
+      data: `
+        <article class="card">
+          <div class="card-title-row"><div><h2>Employee records</h2><div class="stat-foot">Read-only table · use Edit to change a row</div></div><button class="button">Import</button></div>
+          <div class="toolbar"><input class="search" id="dataSearch" aria-label="Search employee data" placeholder="Search employee ID or status"><button class="button" data-toast="Date filter panel opened in demo mode.">Date range</button><button class="button" data-toast="Export started in demo mode.">Export</button></div>
+          <div class="table-wrap"><table id="employeeTable"><thead><tr><th>Employee ID ⇅</th><th>Employee</th><th>Status ⇅</th><th>Joining date ⇅</th><th>Open ID maps</th><th></th></tr></thead><tbody>
+            <tr><td><strong>9001</strong></td><td>Demo Employee 9001</td><td><span class="badge ok">Active</span></td><td>02-Dec-2026</td><td>2</td><td><button class="row-action" data-toast="Field/value row editor opened in demo mode.">Edit</button></td></tr>
+            <tr><td><strong>9002</strong></td><td>Demo Employee 9002</td><td><span class="badge ok">Active</span></td><td>03-Dec-2026</td><td>1</td><td><button class="row-action" data-toast="Field/value row editor opened in demo mode.">Edit</button></td></tr>
+            <tr><td><strong>9003</strong></td><td>Demo Employee 9003</td><td><span class="badge pending">Pending</span></td><td>—</td><td>0</td><td><button class="row-action" data-toast="Field/value row editor opened in demo mode.">Edit</button></td></tr>
+            <tr><td><strong>9004</strong></td><td>Demo Employee 9004</td><td><span class="badge ok">Active</span></td><td>05-Dec-2026</td><td>2</td><td><button class="row-action" data-toast="Field/value row editor opened in demo mode.">Edit</button></td></tr>
+          </tbody></table></div>
+        </article>`,
+
+      reports: `
+        <div class="grid two-col">
+          <article class="card">
+            <div class="card-title-row"><h2>Standard employee reports</h2><span class="badge info">5 reports</span></div>
+            <div class="report-list">
+              <div class="report-item"><div><strong>Employees with no open ID map</strong><span>Employees without a current external-system ID</span></div><button class="row-action" data-toast="Report preview opened in demo mode.">Run</button></div>
+              <div class="report-item"><div><strong>Employees without joining date</strong><span>Check source records before completing dates</span></div><button class="row-action" data-toast="Report preview opened in demo mode.">Run</button></div>
+              <div class="report-item"><div><strong>Employees without an Attendo ID</strong><span>Find missing attendance-system mappings</span></div><button class="row-action" data-toast="Report preview opened in demo mode.">Run</button></div>
+              <div class="report-item"><div><strong>Changed external IDs</strong><span>Closed ID-map rows for the selected period</span></div><button class="row-action" data-toast="Report preview opened in demo mode.">Run</button></div>
+              <div class="report-item"><div><strong>Missing bank or UAN details</strong><span>Sensitive values are never shown in this summary</span></div><button class="row-action" data-toast="Report preview opened in demo mode.">Run</button></div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-title-row"><h2>Report options</h2></div>
+            <div class="field-grid">
+              <div class="field"><label for="report-period">Period</label><select id="report-period"><option>This month</option><option>Last month</option><option>Custom range</option></select></div>
+              <div class="field"><label for="report-status">Employee status</label><select id="report-status"><option>All statuses</option><option>Active</option><option>Pending</option></select></div>
+            </div>
+            <div style="margin-top:16px"><button class="button primary" data-toast="Report generated in demo mode.">Run selected report</button></div>
+          </article>
+        </div>`,
+
+      custom: `
+        <div class="grid two-col">
+          <article class="card">
+            <div class="card-title-row"><h2>Build a custom report</h2><span class="badge info">Private to you</span></div>
+            <div class="field-grid">
+              <div class="field"><label for="report-name">Report name</label><input id="report-name" value="Employee review list"></div>
+              <div class="field"><label for="report-table">Start from</label><select id="report-table"><option>Employee</option><option>ID map</option><option>Employee details</option></select></div>
+              <div class="field"><label for="report-columns">Columns</label><select id="report-columns"><option>Employee ID, Status, Joining date</option><option>Employee ID, ID system, Map status</option></select><div class="field-help">Sensitive fields are masked according to your role.</div></div>
+              <div class="field"><label for="report-condition">Condition</label><select id="report-condition"><option>Status equals Active</option><option>Joining date is blank</option><option>Employee ID contains…</option></select></div>
+            </div>
+            <div style="display:flex;gap:9px;margin-top:18px"><button class="button primary" data-toast="Custom report preview generated in demo mode.">Run report</button><button class="button" data-toast="Report saved privately in demo mode.">Save report</button></div>
+          </article>
+          <article class="card">
+            <div class="card-title-row"><h2>Preview</h2><span class="badge">Sample</span></div>
+            <div class="empty-note">Run the report to see a filtered preview.<br>Reports are private to their maker in the Pilot 2 design.</div>
+          </article>
+        </div>`,
+
+      history: `
+        <article class="card">
+          <div class="card-title-row"><div><h2>Change history</h2><div class="stat-foot">One row per changed field · sensitive values masked</div></div><button class="button" data-toast="History export started in demo mode.">Export</button></div>
+          <div class="toolbar"><input class="search" aria-label="Search history" placeholder="Search user, field or employee ID"><button class="button" data-toast="History date filter opened in demo mode.">Date range</button><button class="button">All changes</button></div>
+          <div class="table-wrap"><table><thead><tr><th>When</th><th>User</th><th>Employee</th><th>Field</th><th>Old value</th><th>New value</th><th>Reason</th><th>Batch</th></tr></thead><tbody>
+            <tr><td>14-Dec-2026 10:42</td><td>Demo HR Manager</td><td>9001</td><td>Status</td><td>Pending</td><td>Active</td><td>Approved</td><td>BT-00021</td></tr>
+            <tr><td>14-Dec-2026 09:18</td><td>Demo HR Executive</td><td>9002</td><td>External ID</td><td>••••••</td><td>••••••</td><td>Correction</td><td>BT-00020</td></tr>
+            <tr><td>13-Dec-2026 16:05</td><td>Demo HR Admin</td><td>9004</td><td>Joining date</td><td>—</td><td>05-Dec-2026</td><td>Source verified</td><td>BT-00018</td></tr>
+          </tbody></table></div>
+        </article>`,
+
+      settings: `
+        <article class="card">
+          <div class="card-title-row"><div><h2>Settings for this workspace</h2><div class="stat-foot">The selected scope stays visible while you configure relevant settings.</div></div><span class="badge info">Demo</span></div>
+          <div class="settings-content">
+            <div class="settings-card"><strong>Employee ID generation</strong><span>Choose automatic or manual ID creation and review the configured format.</span><button class="row-action" data-toast="Employee ID settings opened in demo mode." style="margin-top:12px">Open</button></div>
+            <div class="settings-card"><strong>Data validation</strong><span>Review required fields and validation rules for the selected component.</span><button class="row-action" data-toast="Validation settings opened in demo mode." style="margin-top:12px">Open</button></div>
+            <div class="settings-card"><strong>Privacy and masking</strong><span>Sensitive values remain masked unless the role allows access.</span><button class="row-action" data-toast="Privacy settings opened in demo mode." style="margin-top:12px">Open</button></div>
+            <div class="settings-card"><strong>Scope note</strong><span>Organization-scoped settings may use the selected scope. Global settings stay available.</span><span class="badge">No data saved</span></div>
+          </div>
+        </article>`
+    };
+
+    const moduleNames = {
+      EMP: "Employee Management",
+      DAM: "Attendance",
+      PAM: "Payroll",
+      UFM: "Uniform",
+      FIN: "Finance",
+      DM: "Data Management"
+    };
+
+    const modulesByEngine = {
+      HRMS: [
+        ["EMP", "EMP · Employee Management"],
+        ["DAM", "DAM · Attendance"],
+        ["PAM", "PAM · Payroll"],
+        ["UFM", "UFM · Uniform"]
+      ],
+      FIN: [["FIN", "Finance · design pending"]],
+      DM: [["DM", "Data Management · design pending"]]
+    };
+
+    const componentsByModule = {
+      EMP: [
+        ["REGISTRATION", "Registration"],
+        ["ID_MAP", "ID map"],
+        ["DETAILS", "Details"]
+      ],
+      DAM: [
+        ["LIFECYCLE", "EMP lifecycle"],
+        ["SHIFT_ROSTERS", "Shift & rosters"],
+        ["ATTENDANCE", "Attendance"],
+        ["DAILY_SUMMARY", "Daily summary"],
+        ["MONTHLY_SUMMARY", "Monthly summary"]
+      ],
+      PAM: [["PENDING", "Design pending"]],
+      UFM: [["PENDING", "Design pending"]],
+      FIN: [["PENDING", "Design pending"]],
+      DM: [["PENDING", "Design pending"]]
+    };
+
+    const scopeOrder = ["company", "region", "city", "area", "location", "outlet"];
+    const scopeLabels = {
+      company: "Company",
+      region: "Region",
+      city: "City",
+      area: "Area",
+      location: "Location",
+      outlet: "Outlet"
+    };
+    const scopeChoices = {
+      company: [
+        ["DEMO_A", "Demo Company A"],
+        ["DEMO_B", "Demo Company B"]
+      ],
+      region: {
+        DEMO_A: [["NORTH", "North Region"], ["SOUTH", "South Region"]],
+        DEMO_B: [["CENTRAL", "Central Region"], ["EAST", "East Region"]]
+      },
+      city: {
+        NORTH: [["CITY_N1", "North City One"], ["CITY_N2", "North City Two"]],
+        SOUTH: [["CITY_S1", "South City One"]],
+        CENTRAL: [["CITY_C1", "Central City One"]],
+        EAST: [["CITY_E1", "East City One"]]
+      },
+      area: {
+        CITY_N1: [["AREA_N1A", "North Area A"], ["AREA_N1B", "North Area B"]],
+        CITY_N2: [["AREA_N2A", "North Area C"]],
+        CITY_S1: [["AREA_S1A", "South Area A"]],
+        CITY_C1: [["AREA_C1A", "Central Area A"]],
+        CITY_E1: [["AREA_E1A", "East Area A"]]
+      },
+      location: {
+        AREA_N1A: [["LOC_N1A1", "North Location One"], ["LOC_N1A2", "North Location Two"]],
+        AREA_N1B: [["LOC_N1B1", "North Location Three"]],
+        AREA_N2A: [["LOC_N2A1", "North Location Four"]],
+        AREA_S1A: [["LOC_S1A1", "South Location One"]],
+        AREA_C1A: [["LOC_C1A1", "Central Location One"]],
+        AREA_E1A: [["LOC_E1A1", "East Location One"]]
+      },
+      outlet: {
+        LOC_N1A1: [["OUT_N1A1A", "North Outlet One"], ["OUT_N1A1B", "North Outlet Two"]],
+        LOC_N1A2: [["OUT_N1A2A", "North Outlet Three"]],
+        LOC_N1B1: [["OUT_N1B1A", "North Outlet Four"]],
+        LOC_N2A1: [["OUT_N2A1A", "North Outlet Five"]],
+        LOC_S1A1: [["OUT_S1A1A", "South Outlet One"]],
+        LOC_C1A1: [["OUT_C1A1A", "Central Outlet One"]],
+        LOC_E1A1: [["OUT_E1A1A", "East Outlet One"]]
+      }
+    };
+    const scopeState = {
+      company: "DEMO_A",
+      region: "ALL",
+      city: "ALL",
+      area: "ALL",
+      location: "ALL",
+      outlet: "ALL"
+    };
+    const contextState = {
+      engine: "HRMS",
+      module: "EMP",
+      component: "REGISTRATION",
+      role: "USER"
+    };
+    const contextChoices = {
+      engine: [
+        ["HRMS", "HRMS · current Pilot 2 domain"],
+        ["FIN", "Finance · planned"],
+        ["DM", "Data Management · planned"]
+      ],
+      role: [
+        ["COS_ADMIN", "COS Admin"],
+        ["COMPANY_ADMIN", "Company Admin"],
+        ["DOMAIN_ADMIN", "Domain Admin"],
+        ["USER", "User"]
+      ]
+    };
+    const multiFilterState = {
+      scope: Object.fromEntries(scopeOrder.map(level => [level, null])),
+      context: {
+        engine: null,
+        module: null,
+        component: null,
+        role: null,
+        item: null
+      }
+    };
+    const openMultiFilters = new Set();
+    const demoLayouts = {
+      "1": {
+        organizationLevels: scopeOrder,
+        topOrganizationLevels: scopeOrder,
+        sidebarOrganizationLevels: [],
+        secondContext: [],
+        secondItem: false,
+        sideContext: ["engine", "module", "component", "role"],
+        sideItem: true,
+        staticItem: false,
+        sidebar: true,
+        organizationExpandable: false,
+        workspaceExpandable: false,
+        itemExpandable: false,
+        topHeading: "Filters",
+        secondHeading: ""
+      },
+      "2": {
+        organizationLevels: scopeOrder.slice(0, 5),
+        topOrganizationLevels: scopeOrder.slice(0, 5),
+        sidebarOrganizationLevels: [],
+        secondContext: ["engine", "module", "component", "role"],
+        secondItem: true,
+        sideContext: [],
+        sideItem: false,
+        staticItem: false,
+        sidebar: false,
+        organizationExpandable: false,
+        workspaceExpandable: false,
+        itemExpandable: false,
+        topHeading: "Filters",
+        secondHeading: "Workspace Filter"
+      },
+      "3": {
+        organizationLevels: scopeOrder.slice(0, 5),
+        topOrganizationLevels: scopeOrder.slice(0, 5),
+        sidebarOrganizationLevels: [],
+        secondContext: ["engine", "module", "component", "role"],
+        secondItem: false,
+        sideContext: [],
+        sideItem: false,
+        staticItem: true,
+        sidebar: true,
+        organizationExpandable: false,
+        workspaceExpandable: false,
+        itemExpandable: false,
+        topHeading: "Filters",
+        secondHeading: "Workspace Filter"
+      },
+      "4": {
+        organizationLevels: scopeOrder.slice(0, 5),
+        topOrganizationLevels: scopeOrder.slice(0, 5),
+        sidebarOrganizationLevels: [],
+        secondContext: [],
+        secondItem: false,
+        sideContext: ["engine", "module", "component", "role"],
+        sideItem: false,
+        staticItem: true,
+        sidebar: true,
+        organizationExpandable: false,
+        workspaceExpandable: false,
+        itemExpandable: false,
+        topHeading: "Filters",
+        secondHeading: ""
+      },
+      "5": {
+        organizationLevels: scopeOrder.slice(0, 5),
+        topOrganizationLevels: [],
+        sidebarOrganizationLevels: scopeOrder.slice(0, 5),
+        secondContext: ["engine", "module", "component", "role"],
+        secondItem: true,
+        sideContext: [],
+        sideItem: false,
+        staticItem: false,
+        sidebar: true,
+        organizationExpandable: true,
+        workspaceExpandable: false,
+        itemExpandable: false,
+        topHeading: "",
+        secondHeading: "Workspace Filter"
+      },
+      "6": {
+        organizationLevels: scopeOrder.slice(0, 5),
+        topOrganizationLevels: [],
+        sidebarOrganizationLevels: scopeOrder.slice(0, 5),
+        secondContext: [],
+        secondItem: false,
+        sideContext: ["engine", "module", "component", "role"],
+        sideItem: false,
+        staticItem: true,
+        sidebar: true,
+        organizationExpandable: true,
+        workspaceExpandable: true,
+        itemExpandable: false,
+        topHeading: "",
+        secondHeading: ""
+      },
+      "7": {
+        organizationLevels: scopeOrder.slice(0, 5),
+        topOrganizationLevels: [],
+        sidebarOrganizationLevels: scopeOrder.slice(0, 5),
+        secondContext: [],
+        secondItem: false,
+        sideContext: ["engine", "module", "component", "role"],
+        sideItem: true,
+        staticItem: false,
+        sidebar: true,
+        organizationExpandable: true,
+        workspaceExpandable: true,
+        itemExpandable: true,
+        topHeading: "",
+        secondHeading: ""
+      },
+      "8": {
+        organizationLevels: scopeOrder.slice(0, 5),
+        topOrganizationLevels: [],
+        sidebarOrganizationLevels: scopeOrder.slice(0, 5),
+        secondContext: [],
+        secondItem: false,
+        sideContext: ["engine", "module", "component", "role"],
+        sideItem: true,
+        staticItem: false,
+        sidebar: true,
+        organizationExpandable: true,
+        workspaceExpandable: true,
+        itemExpandable: true,
+        multiSelect: true,
+        topHeading: "",
+        secondHeading: ""
+      },
+      "9": {
+        organizationLevels: scopeOrder,
+        topOrganizationLevels: [],
+        sidebarOrganizationLevels: scopeOrder,
+        secondContext: [],
+        secondItem: false,
+        sideContext: ["engine", "module", "component", "role"],
+        sideItem: true,
+        staticItem: false,
+        sidebar: true,
+        organizationExpandable: true,
+        workspaceExpandable: true,
+        itemExpandable: true,
+        useFiveItemWorkspace: true,
+        topHeading: "",
+        secondHeading: ""
+      }
+    };
+
+    const fiveItemChoices = [
+      ["dashboard", "Dashboard"],
+      ["action", "Action"],
+      ["review", "Review"],
+      ["data", "Data"],
+      ["settings", "Settings"]
+    ];
+
+    const fiveItemCopy = {
+      dashboard: ["Dashboard", "Key values, key reports and favourite links for the active workspace scope.", "＋ Pin favourite"],
+      action: ["Action", "Choose an action or Details sub-section. Every action asks Add, Edit, Import, Template Download or Export.", "Open selected action"],
+      review: ["Review", "Pending approvals, actionable report items, AI suggested actions and custom review rules.", "＋ Build custom review"],
+      data: ["Data", "Data Fact (table selector + 2-block Edit), Standard Report, Custom Report and History in one item.", "Download Template"],
+      settings: ["Settings", "Settings All and section buttons with Import, Export and Download Template.", "Download Template"]
+    };
+
+    const combinedRoleChoices = [
+      ["COS_ADMIN", "COS Admin · HR admin"],
+      ["COMPANY_ADMIN", "Company Admin · HR admin"],
+      ["DOMAIN_ADMIN", "Domain Admin · HR manager"],
+      ["USER", "User · HR executive"]
+    ];
+
+    const workspaceV9State = {
+      selectedActionId: "details-bank",
+      reviewTab: "all",
+      dataTab: "fact",
+      selectedTable: "EMP_EMPLOYEE",
+      selectedSettingGroup: "ALL",
+      showViewBlockInEdit: true,
+      favourites: [
+        { label: "Employee Register", item: "action", module: "EMP", actionId: "emp-register" },
+        { label: "Details · Bank", item: "action", module: "EMP", actionId: "details-bank" },
+        { label: "Details · UAN", item: "action", module: "EMP", actionId: "details-uan" },
+        { label: "Punch Review Queue", item: "review", module: "DAM", reviewTab: "ai" },
+        { label: "Data Fact · Employee", item: "data", module: "EMP", dataTab: "fact", table: "EMP_EMPLOYEE" },
+        { label: "Settings All", item: "settings", module: "EMP" }
+      ],
+      customReviews: [
+        { id: "CR-01", name: "Missing UAN or Bank Check", source: "EMP Details + Compliance", condition: "UAN is blank OR Bank_Account_Number is blank", aiRule: "Suggest Send Reminder / Open Bank Edit", actions: "Edit Field, Mark Pending", openCount: 3 },
+        { id: "CR-02", name: "Joining Date vs First Punch", source: "EMP_SPELL + DAM_RAW_PUNCH", condition: "First_Punch_Date < Joining_Date", aiRule: "Suggest Set Joining_Date = First_Punch_Date", actions: "Approve AI Date, Override", openCount: 1 }
+      ]
+    };
+
+    const actionCatalog = [
+      {
+        id: "emp-register", module: "EMP", group: "Core Actions", title: "Employee Register",
+        desc: "New joiner or rejoiner identity (Name as per PAN/Aadhaar, Father's name, DOB, Status).",
+        table: "EMP_EMPLOYEE", parentCheck: ["Parent key: SYS_EMP_ID", "Calculated parent field: EMP_Unique_Name = CONCAT(SYS_EMP_ID, SYS_EMP_Name)", "Onboarding links: DOB → SEC_BASIC, Fathers_Name → SEC_FAMILY"],
+        templateCols: ["SYS_EMP_Name", "Fathers_Name", "DOB", "Status"]
+      },
+      {
+        id: "emp-exit", module: "EMP", group: "Core Actions", title: "Exit / Lifecycle Spell",
+        desc: "Joining, Attendo onboard, Resign date, Exit date and Exit type per employment spell.",
+        table: "EMP_SPELL", parentCheck: ["Parent link: SYS_EMP_ID → EMP_EMPLOYEE", "Calculated read-only: Spell_No, Employment_Status, Data_Check, Overlap_Check"],
+        templateCols: ["SYS_EMP_ID", "Joining_Type", "Joining_Date", "Attendo_Onboard_Date", "Resign_Date", "Exit_Date", "Exit_Type", "Comment"]
+      },
+      {
+        id: "emp-idmap", module: "EMP", group: "Core Actions", title: "ID Map",
+        desc: "External system IDs (ATTENDO, RZP_EMP, RZP_CNT), Change ID and End map.",
+        table: "EMP_ID_MAP", parentCheck: ["Parent link: SYS_EMP_ID → EMP_EMPLOYEE", "Calculated check: OK / NAME_DIFF / NO_START; no overlap per System + External_ID"],
+        templateCols: ["SYS_EMP_ID", "System", "External_ID", "External_Name", "Start_Date", "End_Date"]
+      },
+      {
+        id: "emp-placement", module: "EMP", group: "Core Actions", title: "Employee Placement",
+        desc: "Department, Job Role, Location and dynamic Placement Tags.",
+        table: "EMP_PLACEMENT", parentCheck: ["Parent link: SYS_EMP_ID → EMP_EMPLOYEE", "Tag master parent: EMP_TAG → EMP_TAG_VALUE → EMP_TAG_ASSIGN"],
+        templateCols: ["SYS_EMP_ID", "Department", "Job_Role", "Location"]
+      },
+      {
+        id: "details-all", module: "EMP", group: "Details (All & Sub-sections)", title: "Details - All",
+        desc: "All 14 onboarding sub-sections (Basic, Salary, Bank, UAN, Contact, 3 Addresses, Family, Uniform, etc.).",
+        table: "EMP_DETAIL_ALL", parentCheck: ["Parent key: SYS_EMP_ID · EMP_Unique_Name", "Section parent binding: SYS_FIELD.Parent_Field links every field to its SEC_* section", "Nested sub-section parent: SEC_CHILDREN → Parent_Field = SEC_FAMILY", "Design fields placed in sections: DOB → SEC_BASIC, Fathers_Name → SEC_FAMILY"],
+        templateCols: ["SYS_EMP_ID", "Field_Key", "Value", "Effective_From"]
+      },
+      {
+        id: "details-bank", module: "EMP", group: "Details (All & Sub-sections)", title: "Details · Bank",
+        desc: "Beneficiary relation/name, Bank, Branch, Branch address, Account type, Account No (masked), IFSC.",
+        table: "EMP_DETAIL_BANK", parentCheck: ["Parent key: SYS_EMP_ID · EMP_Unique_Name", "Section parent: SEC_BANK (Parent_Field of 8 banking fields)", "Sensitive masked fields: Beneficiary_Name, Bank_Account_Number"],
+        templateCols: ["SYS_EMP_ID", "Beneficiary_Relation", "Beneficiary_Name", "Bank_Name", "Bank_Branch_Name", "Account_Type", "Bank_Account_Number", "IFSC_Code", "Effective_From"]
+      },
+      {
+        id: "details-uan", module: "EMP", group: "Details (All & Sub-sections)", title: "Details · UAN & Compliance",
+        desc: "UAN and ESIC IP Number (unique across employees, masked by role).",
+        table: "EMP_DETAIL_UAN", parentCheck: ["Parent key: SYS_EMP_ID · EMP_Unique_Name", "Section parent: SEC_COMPLIANCE", "Unique & masked: UAN, ESIC_IP_Number"],
+        templateCols: ["SYS_EMP_ID", "UAN", "ESIC_IP_Number", "Effective_From"]
+      },
+      {
+        id: "details-contact", module: "EMP", group: "Details (All & Sub-sections)", title: "Details · Contact",
+        desc: "Personal mobile, WhatsApp, Telegram, Emergency contacts (Local, Hometown, Guardian, Parents, Friends), Email.",
+        table: "EMP_DETAIL_CONTACT", parentCheck: ["Parent key: SYS_EMP_ID · EMP_Unique_Name", "Section parent: SEC_CONTACT (9 fields, all sensitive masked)"],
+        templateCols: ["SYS_EMP_ID", "Personal_Contact", "WhatsApp_Number", "Emergency_Local", "Emergency_Hometown", "Personal_Email", "Effective_From"]
+      },
+      {
+        id: "details-perm-addr", module: "EMP", group: "Details (All & Sub-sections)", title: "Details · Permanent Address",
+        desc: "House No, Street, Area, Landmark, City, State, Country, Pin Code.",
+        table: "EMP_DETAIL_ADDR", parentCheck: ["Parent key: SYS_EMP_ID · EMP_Unique_Name", "Section parent: SEC_PERM_ADDR (sibling address groups: SEC_CURR_ADDR, SEC_PROOF_ADDR)"],
+        templateCols: ["SYS_EMP_ID", "Perm_House_No", "Perm_Street", "Perm_Area", "Perm_City", "Perm_State", "Perm_Pin_Code", "Effective_From"]
+      },
+      {
+        id: "details-curr-addr", module: "EMP", group: "Details (All & Sub-sections)", title: "Details · Current & Proof Addresses",
+        desc: "Current Address (Area/Ward) and Address Proof as per Identity.",
+        table: "EMP_DETAIL_ADDR", parentCheck: ["Parent key: SYS_EMP_ID · EMP_Unique_Name", "Section parents: SEC_CURR_ADDR and SEC_PROOF_ADDR"],
+        templateCols: ["SYS_EMP_ID", "Curr_House_No", "Curr_City", "Curr_Pin_Code", "Proof_House_No", "Proof_City", "Proof_Pin_Code", "Effective_From"]
+      },
+      {
+        id: "details-family", module: "EMP", group: "Details (All & Sub-sections)", title: "Details · Family & Children",
+        desc: "Father's Name & DOB, Mother's Name & DOB, Spouse Name & DOB, plus repeating Children sub-section.",
+        table: "EMP_DETAIL_ALL", parentCheck: ["Parent key: SYS_EMP_ID · EMP_Unique_Name", "Section parent: SEC_FAMILY", "Nested child section: SEC_CHILDREN has Parent_Field = SEC_FAMILY (repeating)", "Design field check: EMP_EMPLOYEE.Fathers_Name maps into SEC_FAMILY"],
+        templateCols: ["SYS_EMP_ID", "Fathers_Name", "Fathers_DOB", "Mothers_Name", "Spouse_Name", "Child_Name", "Child_DOB"]
+      },
+      {
+        id: "dam-leave", module: "DAM", group: "Attendance Actions", title: "Planned Leave & Day Status",
+        desc: "Enter Paid / Unpaid leave spells, Paid_Days, Unpaid_Days and day status records.",
+        table: "DAM_DAY_STATUS", parentCheck: ["Parent link: SYS_EMP_ID · Spell_ID", "Calculated read-only: Days, Data_Check, Overlap_Check, Days_In_Roster"],
+        templateCols: ["SYS_EMP_ID", "Leave_Type", "Pay_Type", "From_Date", "To_Date", "Paid_Days", "Unpaid_Days", "Reason"]
+      },
+      {
+        id: "dam-shift", module: "DAM", group: "Attendance Actions", title: "Shift Config",
+        desc: "Duty In/Out, Break Out/In, Cutoff and 3 margin sets (Display, Match, Tag).",
+        table: "DAM_SHIFT", parentCheck: ["Calculated read-only: Shift_Sys_Name, Shift_Short_Code, Shift_Type, Span_Hours, Grid_Time, OT_Hours"],
+        templateCols: ["Shift_Category", "Duty_In", "Break_Out", "Break_In", "Duty_Out", "Cutoff_Time", "Standard_Hours", "OT_Basis"]
+      },
+      {
+        id: "dam-roster", module: "DAM", group: "Attendance Actions", title: "Duty Setup & Weekly Roster",
+        desc: "Default Weekday/Weekend/Alt shifts, Week Off, Policies and weekly roster overrides.",
+        table: "DAM_DUTY_SETUP", parentCheck: ["Parent link: SYS_EMP_ID → Roster_Group", "Weekly roster reads defaults here and stores only day overrides (DAM D37)"],
+        templateCols: ["SYS_EMP_ID", "Roster_Group", "Weekday_Default", "Weekend_Default", "Alt_Shift", "Week_Off", "Punch_Policy", "OT_Policy", "Effective_From", "Effective_To"]
+      },
+      {
+        id: "dam-punch", module: "DAM", group: "Attendance Actions", title: "Punch Import & Lock",
+        desc: "Import Attendo punch report batches, run punch match, and lock clean weeks/months.",
+        table: "DAM_PUNCH_BATCH", parentCheck: ["Refuses locked weeks and import gaps per outlet", "Triggers F1–F7 punch match automatically"],
+        templateCols: ["Source_File_Name", "Outlet", "Period_From", "Period_To"]
+      }
+    ];
+
+    const dataTableSchemas = {
+      EMP_EMPLOYEE: {
+        module: "EMP", component: "REGISTRATION", label: "EMP_EMPLOYEE · Employee Registration",
+        keyField: "SYS_EMP_ID",
+        inputCols: [
+          { key: "SYS_EMP_Name", label: "Employee Name", type: "text", req: true },
+          { key: "Fathers_Name", label: "Father's Name", type: "text" },
+          { key: "DOB", label: "DOB (Sensitive)", type: "date" },
+          { key: "Status", label: "Registration Status", type: "select", options: ["ACTIVE", "CANCELLED", "RETIRED"] }
+        ],
+        viewCols: [
+          { key: "SYS_EMP_ID", label: "Emp ID (Key)" },
+          { key: "EMP_Unique_Name", label: "Unique Name (Parent Calc: ID /// Name)" },
+          { key: "ID_Source", label: "ID Source (System)" },
+          { key: "Open_ID_Maps", label: "Open ID Maps (EMP_ID_MAP)" },
+          { key: "Data_Check", label: "Data Check (Calc)" },
+          { key: "Batch_ID", label: "Batch ID (System)" }
+        ],
+        rows: [
+          { SYS_EMP_ID: "9001", SYS_EMP_Name: "Demo Employee 9001", Fathers_Name: "Demo Father 9001", DOB: "1996-04-12", Status: "ACTIVE", EMP_Unique_Name: "9001 /// Demo Employee 9001", ID_Source: "AUTO", Open_ID_Maps: "2", Data_Check: "OK", Batch_ID: "BAT-000011" },
+          { SYS_EMP_ID: "9002", SYS_EMP_Name: "Demo Employee 9002", Fathers_Name: "Demo Father 9002", DOB: "1995-08-21", Status: "ACTIVE", EMP_Unique_Name: "9002 /// Demo Employee 9002", ID_Source: "AUTO", Open_ID_Maps: "1", Data_Check: "OK", Batch_ID: "BAT-000011" },
+          { SYS_EMP_ID: "9003", SYS_EMP_Name: "Demo Employee 9003", Fathers_Name: "", DOB: "", Status: "ACTIVE", EMP_Unique_Name: "9003 /// Demo Employee 9003", ID_Source: "MIGRATED", Open_ID_Maps: "0", Data_Check: "NO_MAP_ROW", Batch_ID: "BAT-000012" },
+          { SYS_EMP_ID: "9004", SYS_EMP_Name: "Demo Employee 9004", Fathers_Name: "Demo Father 9004", DOB: "1998-01-19", Status: "ACTIVE", EMP_Unique_Name: "9004 /// Demo Employee 9004", ID_Source: "AUTO", Open_ID_Maps: "2", Data_Check: "OK", Batch_ID: "BAT-000013" }
+        ]
+      },
+      EMP_SPELL: {
+        module: "EMP", component: "REGISTRATION", label: "EMP_SPELL · Lifecycle Spells & Exit",
+        keyField: "EMP_Lifecycle_ID",
+        inputCols: [
+          { key: "Joining_Type", label: "Joining Type", type: "select", options: ["New_Joiner", "Rejoiner"], req: true },
+          { key: "Joining_Date", label: "Joining Date", type: "date", req: true },
+          { key: "Attendo_Onboard_Date", label: "Attendo Onboard Date", type: "date" },
+          { key: "Resign_Date", label: "Resign Date", type: "date" },
+          { key: "Exit_Date", label: "Exit Date", type: "date" },
+          { key: "Exit_Type", label: "Exit Type", type: "select", options: ["", "RESIGNED", "TERMINATED", "ABSCONDED", "CONTRACT_END"] },
+          { key: "Comment", label: "Comment", type: "text" }
+        ],
+        viewCols: [
+          { key: "EMP_Lifecycle_ID", label: "Lifecycle ID (Key)" },
+          { key: "SYS_EMP_ID", label: "Emp ID (Parent Key)" },
+          { key: "EMP_Unique_Name", label: "Employee (Lookup)" },
+          { key: "Spell_No", label: "Spell No (Calc)" },
+          { key: "Onboard_Gap_Days", label: "Onboard Gap Days (Calc)" },
+          { key: "Employment_Status", label: "Employment Status (Calc)" },
+          { key: "Data_Check", label: "Data Check (Calc)" }
+        ],
+        rows: [
+          { EMP_Lifecycle_ID: "LCY-000001", SYS_EMP_ID: "9001", EMP_Unique_Name: "9001 /// Demo Employee 9001", Spell_No: "1", Joining_Type: "New_Joiner", Joining_Date: "2026-12-02", Attendo_Onboard_Date: "2026-12-02", Resign_Date: "", Exit_Date: "", Exit_Type: "", Onboard_Gap_Days: "0", Employment_Status: "ACTIVE", Data_Check: "OK", Comment: "Regular" },
+          { EMP_Lifecycle_ID: "LCY-000002", SYS_EMP_ID: "9002", EMP_Unique_Name: "9002 /// Demo Employee 9002", Spell_No: "1", Joining_Type: "New_Joiner", Joining_Date: "2026-12-03", Attendo_Onboard_Date: "2026-12-04", Resign_Date: "2026-12-20", Exit_Date: "2027-01-19", Exit_Type: "RESIGNED", Onboard_Gap_Days: "1", Employment_Status: "ACTIVE", Data_Check: "OK", Comment: "Notice period example" },
+          { EMP_Lifecycle_ID: "LCY-000005", SYS_EMP_ID: "9005", EMP_Unique_Name: "9005 /// Demo Employee 9005", Spell_No: "1", Joining_Type: "New_Joiner", Joining_Date: "2026-12-07", Attendo_Onboard_Date: "2026-12-03", Resign_Date: "", Exit_Date: "", Exit_Type: "", Onboard_Gap_Days: "-4", Employment_Status: "ACTIVE", Data_Check: "ATTENDO_BEFORE_JOIN", Comment: "Check joining mismatch" }
+        ]
+      },
+      EMP_ID_MAP: {
+        module: "EMP", component: "ID_MAP", label: "EMP_ID_MAP · External System ID Map",
+        keyField: "Mapping_ID",
+        inputCols: [
+          { key: "System", label: "System", type: "select", options: ["ATTENDO", "RZP_EMP", "RZP_CNT"], req: true },
+          { key: "External_ID", label: "External ID", type: "text", req: true },
+          { key: "External_Name", label: "External Name", type: "text" },
+          { key: "Start_Date", label: "Start Date", type: "date" },
+          { key: "End_Date", label: "End Date", type: "date" }
+        ],
+        viewCols: [
+          { key: "Mapping_ID", label: "Mapping ID (Key)" },
+          { key: "SYS_EMP_ID", label: "Emp ID (Parent Key)" },
+          { key: "EMP_Unique_Name", label: "Employee (Lookup)" },
+          { key: "Map_Check", label: "Check (Calc: OK / NAME_DIFF / NO_START)" },
+          { key: "Batch_ID", label: "Batch ID (System)" }
+        ],
+        rows: [
+          { Mapping_ID: "EMPID-MAP-000001", SYS_EMP_ID: "9001", EMP_Unique_Name: "9001 /// Demo Employee 9001", System: "ATTENDO", External_ID: "ATT-9001", External_Name: "Demo Employee 9001", Start_Date: "2026-12-02", End_Date: "", Map_Check: "OK", Batch_ID: "BAT-000011" },
+          { Mapping_ID: "EMPID-MAP-000002", SYS_EMP_ID: "9002", EMP_Unique_Name: "9002 /// Demo Employee 9002", System: "RZP_EMP", External_ID: "MFC-9002", External_Name: "Demo Employee 9002", Start_Date: "2026-12-03", End_Date: "", Map_Check: "OK", Batch_ID: "BAT-000011" },
+          { Mapping_ID: "EMPID-MAP-000003", SYS_EMP_ID: "9004", EMP_Unique_Name: "9004 /// Demo Employee 9004", System: "ATTENDO", External_ID: "ATT-9004", External_Name: "Demo Emp 9004", Start_Date: "", End_Date: "", Map_Check: "NAME_DIFF · NO_START", Batch_ID: "BAT-000014" }
+        ]
+      },
+      EMP_DETAIL_BANK: {
+        module: "EMP", component: "DETAILS", label: "EMP_DETAIL · Details — Bank Sub-section",
+        keyField: "Detail_Row",
+        inputCols: [
+          { key: "Beneficiary_Relation", label: "Beneficiary Relation", type: "text" },
+          { key: "Beneficiary_Name", label: "Beneficiary Name (Sensitive)", type: "text" },
+          { key: "Bank_Name", label: "Bank Name", type: "text" },
+          { key: "Bank_Branch_Name", label: "Bank Branch Name", type: "text" },
+          { key: "Account_Type", label: "Account Type", type: "select", options: ["SAVINGS", "CURRENT", "SALARY"] },
+          { key: "Bank_Account_Number", label: "Account Number (Sensitive)", type: "text" },
+          { key: "IFSC_Code", label: "IFSC Code", type: "text" },
+          { key: "Effective_From", label: "Effective From", type: "date" }
+        ],
+        viewCols: [
+          { key: "Detail_Row", label: "Detail Row (Key)" },
+          { key: "SYS_EMP_ID", label: "Emp ID (Parent Key)" },
+          { key: "EMP_Unique_Name", label: "Employee (Parent Calc)" },
+          { key: "Parent_Field", label: "Parent Section (SYS_FIELD)" },
+          { key: "Valid", label: "Valid (System)" }
+        ],
+        rows: [
+          { Detail_Row: "DET-BANK-9001", SYS_EMP_ID: "9001", EMP_Unique_Name: "9001 /// Demo Employee 9001", Parent_Field: "SEC_BANK", Beneficiary_Relation: "Self", Beneficiary_Name: "••••", Bank_Name: "Demo Bank", Bank_Branch_Name: "North Main", Account_Type: "SALARY", Bank_Account_Number: "••••4821", IFSC_Code: "DEMO000101", Effective_From: "2026-12-02", Valid: "YES" },
+          { Detail_Row: "DET-BANK-9002", SYS_EMP_ID: "9002", EMP_Unique_Name: "9002 /// Demo Employee 9002", Parent_Field: "SEC_BANK", Beneficiary_Relation: "Self", Beneficiary_Name: "••••", Bank_Name: "Demo Bank", Bank_Branch_Name: "South Hub", Account_Type: "SAVINGS", Bank_Account_Number: "••••1934", IFSC_Code: "DEMO000205", Effective_From: "2026-12-03", Valid: "YES" }
+        ]
+      },
+      EMP_DETAIL_UAN: {
+        module: "EMP", component: "DETAILS", label: "EMP_DETAIL · Details — UAN & Compliance",
+        keyField: "Detail_Row",
+        inputCols: [
+          { key: "UAN", label: "UAN (Sensitive · Unique)", type: "text" },
+          { key: "ESIC_IP_Number", label: "ESIC IP Number (Sensitive · Unique)", type: "text" },
+          { key: "Effective_From", label: "Effective From", type: "date" }
+        ],
+        viewCols: [
+          { key: "Detail_Row", label: "Detail Row (Key)" },
+          { key: "SYS_EMP_ID", label: "Emp ID (Parent Key)" },
+          { key: "EMP_Unique_Name", label: "Employee (Parent Calc)" },
+          { key: "Parent_Field", label: "Parent Section (SYS_FIELD)" },
+          { key: "Compliance_Check", label: "Completeness Check (Calc)" }
+        ],
+        rows: [
+          { Detail_Row: "DET-COMP-9001", SYS_EMP_ID: "9001", EMP_Unique_Name: "9001 /// Demo Employee 9001", Parent_Field: "SEC_COMPLIANCE", UAN: "••••9001", ESIC_IP_Number: "••••3101", Effective_From: "2026-12-02", Compliance_Check: "OK" },
+          { Detail_Row: "DET-COMP-9003", SYS_EMP_ID: "9003", EMP_Unique_Name: "9003 /// Demo Employee 9003", Parent_Field: "SEC_COMPLIANCE", UAN: "", ESIC_IP_Number: "", Effective_From: "2026-12-05", Compliance_Check: "MISSING_UAN" }
+        ]
+      },
+      EMP_DETAIL_CONTACT: {
+        module: "EMP", component: "DETAILS", label: "EMP_DETAIL · Details — Contact",
+        keyField: "Detail_Row",
+        inputCols: [
+          { key: "Personal_Contact", label: "Personal Contact (Sensitive)", type: "text" },
+          { key: "WhatsApp_Number", label: "WhatsApp Number (Sensitive)", type: "text" },
+          { key: "Emergency_Local", label: "Emergency Local (Sensitive)", type: "text" },
+          { key: "Personal_Email", label: "Personal Email (Sensitive)", type: "text" },
+          { key: "Effective_From", label: "Effective From", type: "date" }
+        ],
+        viewCols: [
+          { key: "Detail_Row", label: "Detail Row (Key)" },
+          { key: "SYS_EMP_ID", label: "Emp ID (Parent Key)" },
+          { key: "EMP_Unique_Name", label: "Employee (Parent Calc)" },
+          { key: "Parent_Field", label: "Parent Section (SYS_FIELD)" }
+        ],
+        rows: [
+          { Detail_Row: "DET-CNT-9001", SYS_EMP_ID: "9001", EMP_Unique_Name: "9001 /// Demo Employee 9001", Parent_Field: "SEC_CONTACT", Personal_Contact: "••••9001", WhatsApp_Number: "••••9001", Emergency_Local: "••••1100", Personal_Email: "••••@demo.test", Effective_From: "2026-12-02" }
+        ]
+      },
+      EMP_DETAIL_ADDR: {
+        module: "EMP", component: "DETAILS", label: "EMP_DETAIL · Details — Addresses",
+        keyField: "Detail_Row",
+        inputCols: [
+          { key: "Perm_House_No", label: "Permanent House No", type: "text" },
+          { key: "Perm_City", label: "Permanent City", type: "text" },
+          { key: "Perm_Pin_Code", label: "Permanent Pin Code", type: "text" },
+          { key: "Curr_City", label: "Current City", type: "text" },
+          { key: "Curr_Pin_Code", label: "Current Pin Code", type: "text" },
+          { key: "Effective_From", label: "Effective From", type: "date" }
+        ],
+        viewCols: [
+          { key: "Detail_Row", label: "Detail Row (Key)" },
+          { key: "SYS_EMP_ID", label: "Emp ID (Parent Key)" },
+          { key: "EMP_Unique_Name", label: "Employee (Parent Calc)" },
+          { key: "Parent_Field", label: "Parent Sections (SEC_PERM_ADDR / SEC_CURR_ADDR)" }
+        ],
+        rows: [
+          { Detail_Row: "DET-ADR-9001", SYS_EMP_ID: "9001", EMP_Unique_Name: "9001 /// Demo Employee 9001", Parent_Field: "SEC_PERM_ADDR, SEC_CURR_ADDR", Perm_House_No: "••••", Perm_City: "North City One", Perm_Pin_Code: "••••01", Curr_City: "North City One", Curr_Pin_Code: "••••01", Effective_From: "2026-12-02" }
+        ]
+      },
+      EMP_PLACEMENT: {
+        module: "EMP", component: "PLACEMENT", label: "EMP_PLACEMENT · Placement & Tags",
+        keyField: "Placement_ID",
+        inputCols: [
+          { key: "Department", label: "Department", type: "select", options: ["KITCHEN", "SERVICE", "STORES", "ADMIN"] },
+          { key: "Job_Role", label: "Role", type: "select", options: ["COOK", "HELPER", "SERVER", "SUPERVISOR"] },
+          { key: "Location", label: "Location", type: "select", options: ["LOC_A", "LOC_B", "LOC_CK"] }
+        ],
+        viewCols: [
+          { key: "Placement_ID", label: "Placement ID (Key)" },
+          { key: "SYS_EMP_ID", label: "Emp ID (Parent Key)" },
+          { key: "EMP_Unique_Name", label: "Employee (Lookup)" }
+        ],
+        rows: [
+          { Placement_ID: "PLC-00001", SYS_EMP_ID: "9001", EMP_Unique_Name: "9001 /// Demo Employee 9001", Department: "KITCHEN", Job_Role: "COOK", Location: "LOC_A" },
+          { Placement_ID: "PLC-00002", SYS_EMP_ID: "9002", EMP_Unique_Name: "9002 /// Demo Employee 9002", Department: "SERVICE", Job_Role: "SERVER", Location: "LOC_B" }
+        ]
+      },
+      DAM_SHIFT: {
+        module: "DAM", component: "SHIFT_ROSTERS", label: "DAM_SHIFT · Shift Config",
+        keyField: "Shift_ID",
+        inputCols: [
+          { key: "Shift_Category", label: "Shift Category", type: "select", options: ["EARLY_MORNING", "MORNING", "NOON", "EVENING", "OVERNIGHT"] },
+          { key: "Duty_In", label: "Duty In", type: "text" },
+          { key: "Break_Out", label: "Break Out", type: "text" },
+          { key: "Break_In", label: "Break In", type: "text" },
+          { key: "Duty_Out", label: "Duty Out", type: "text" },
+          { key: "Cutoff_Time", label: "Cutoff Time", type: "text" },
+          { key: "Standard_Hours", label: "Standard Hours", type: "text" },
+          { key: "OT_Basis", label: "OT Basis", type: "select", options: ["STANDARD_HOURS", "SPAN_HOURS"] },
+          { key: "Status", label: "Status", type: "select", options: ["ACTIVE", "INACTIVE"] }
+        ],
+        viewCols: [
+          { key: "Shift_ID", label: "Shift ID (Key)" },
+          { key: "Shift_Sys_Name", label: "Shift Sys Name (Calc)" },
+          { key: "Shift_Short_Code", label: "Short Code (Calc)" },
+          { key: "Shift_Type", label: "Shift Type (Calc)" },
+          { key: "Grid_Time", label: "Grid Time (Display Margin Calc)" },
+          { key: "Span_Hours", label: "Span Hours (Calc)" },
+          { key: "OT_Hours", label: "OT Hours (Calc)" }
+        ],
+        rows: [
+          { Shift_ID: "SHF-001", Shift_Category: "MORNING", Duty_In: "09:00", Break_Out: "", Break_In: "", Duty_Out: "21:00", Cutoff_Time: "04:00", Standard_Hours: "10.50", OT_Basis: "STANDARD_HOURS", Status: "ACTIVE", Shift_Sys_Name: "SS_09AM_09PM", Shift_Short_Code: "S-0900-2100", Shift_Type: "STRAIGHT", Grid_Time: "8:45A-9:00P", Span_Hours: "12.00", OT_Hours: "1.50" },
+          { Shift_ID: "SHF-002", Shift_Category: "MORNING", Duty_In: "09:00", Break_Out: "15:00", Break_In: "19:00", Duty_Out: "01:00", Cutoff_Time: "08:00", Standard_Hours: "10.50", OT_Basis: "STANDARD_HOURS", Status: "ACTIVE", Shift_Sys_Name: "BR_09AM_03PM_07PM_01AM", Shift_Short_Code: "B-0900-1500-1900-0100", Shift_Type: "BREAK", Grid_Time: "8:45A-3:00P / 7:00P-1:00A", Span_Hours: "12.00", OT_Hours: "1.50" }
+        ]
+      },
+      DAM_DAY_STATUS: {
+        module: "DAM", component: "LIFECYCLE", label: "DAM_DAY_STATUS · Planned Leave",
+        keyField: "Leave_ID",
+        inputCols: [
+          { key: "Leave_Type", label: "Leave Type", type: "select", options: ["CASUAL", "SICK", "EARNED"] },
+          { key: "Pay_Type", label: "Pay Type", type: "select", options: ["Paid", "Unpaid"] },
+          { key: "From_Date", label: "From Date", type: "date" },
+          { key: "To_Date", label: "To Date", type: "date" },
+          { key: "Paid_Days", label: "Paid Days", type: "text" },
+          { key: "Unpaid_Days", label: "Unpaid Days", type: "text" },
+          { key: "Reason", label: "Reason", type: "text" }
+        ],
+        viewCols: [
+          { key: "Leave_ID", label: "Leave ID (Key)" },
+          { key: "SYS_EMP_ID", label: "Emp ID (Parent Key)" },
+          { key: "EMP_Unique_Name", label: "Employee (Lookup)" },
+          { key: "Days", label: "Total Days (Calc)" },
+          { key: "Data_Check", label: "Data Check (Calc)" },
+          { key: "Days_In_Roster", label: "Days in Roster (Cross-table)" }
+        ],
+        rows: [
+          { Leave_ID: "LEV-00012", SYS_EMP_ID: "9003", EMP_Unique_Name: "9003 /// Demo Employee 9003", Leave_Type: "CASUAL", Pay_Type: "Paid", From_Date: "2026-12-14", To_Date: "2026-12-18", Paid_Days: "3", Unpaid_Days: "2", Reason: "Family function", Days: "5", Data_Check: "OK", Days_In_Roster: "5" }
+        ]
+      },
+      DAM_DUTY_SETUP: {
+        module: "DAM", component: "SHIFT_ROSTERS", label: "DAM_DUTY_SETUP · Employee Duty Setup",
+        keyField: "Default_Roster_ID",
+        inputCols: [
+          { key: "Roster_Group", label: "Roster Group", type: "select", options: ["KITCHEN_MAIN", "SERVICE_FLOOR"] },
+          { key: "Weekday_Default", label: "Weekday Default", type: "text" },
+          { key: "Weekend_Default", label: "Weekend Default", type: "text" },
+          { key: "Alt_Shift", label: "Alt Shift", type: "text" },
+          { key: "Week_Off", label: "Week Off", type: "select", options: ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"] },
+          { key: "Punch_Policy", label: "Punch Policy", type: "select", options: ["Punch needed", "No punch needed", "Test"] },
+          { key: "OT_Policy", label: "OT Policy", type: "select", options: ["OT allowed", "No OT"] }
+        ],
+        viewCols: [
+          { key: "Default_Roster_ID", label: "Setup ID (Key)" },
+          { key: "SYS_EMP_ID", label: "Emp ID (Parent Key)" },
+          { key: "EMP_Unique_Name", label: "Employee (Lookup)" }
+        ],
+        rows: [
+          { Default_Roster_ID: "DRS-0001", SYS_EMP_ID: "9001", EMP_Unique_Name: "9001 /// Demo Employee 9001", Roster_Group: "KITCHEN_MAIN", Weekday_Default: "SS_09AM_09PM", Weekend_Default: "SS_09AM_09PM", Alt_Shift: "SS_12PM_01AM", Week_Off: "TUE", Punch_Policy: "Punch needed", OT_Policy: "OT allowed" },
+          { Default_Roster_ID: "DRS-0004", SYS_EMP_ID: "9004", EMP_Unique_Name: "9004 /// Demo Employee 9004", Roster_Group: "SERVICE_FLOOR", Weekday_Default: "SS_09AM_09PM", Weekend_Default: "SS_03PM_01AM", Alt_Shift: "SS_03PM_01AM", Week_Off: "WED", Punch_Policy: "Punch needed", OT_Policy: "OT allowed" }
+        ]
+      },
+      DAM_REVIEW: {
+        module: "DAM", component: "ATTENDANCE", label: "DAM_REVIEW · Punch Review Items",
+        keyField: "Review_ID",
+        inputCols: [
+          { key: "Action_Chosen", label: "Review Action", type: "select", options: ["Present", "Half day", "Week off", "Leave", "Absent", "Exempt attendance", "Exit", "Change shift", "Map employee"] },
+          { key: "Final_Shift", label: "Final Shift (if Change shift)", type: "text" },
+          { key: "Apply_Until", label: "Apply Until", type: "date" },
+          { key: "Reason", label: "Reason", type: "text" }
+        ],
+        viewCols: [
+          { key: "Review_ID", label: "Review ID (Key)" },
+          { key: "SYS_EMP_ID", label: "Emp ID (Parent Key)" },
+          { key: "Filter_Tree", label: "Filter → Sub-Filter (System)" },
+          { key: "System_Finding", label: "System Finding (F5/F6)" },
+          { key: "Suggested_Action", label: "AI Suggested Action" },
+          { key: "Review_Status", label: "Review Status" }
+        ],
+        rows: [
+          { Review_ID: "REV-00101", SYS_EMP_ID: "9004", Filter_Tree: "Punch mismatch → Shift mismatch", System_Finding: "Punches 15:02–01:05 (+1) vs SS_09AM_09PM", Suggested_Action: "Change shift → SS_03PM_01AM", Action_Chosen: "Change shift", Final_Shift: "SS_03PM_01AM", Apply_Until: "2026-12-13", Reason: "Evening shift swap", Review_Status: "PENDING" },
+          { Review_ID: "REV-00102", SYS_EMP_ID: "9002", Filter_Tree: "No punches → 2 to 5 days absent", System_Finding: "4 rostered days without punch", Suggested_Action: "Leave / Week off", Action_Chosen: "Leave", Final_Shift: "", Apply_Until: "", Reason: "Unplanned leave", Review_Status: "PENDING" }
+        ]
+      },
+      DAM_ATTENDANCE: {
+        module: "DAM", component: "DAILY_SUMMARY", label: "DAM_ATTENDANCE · Daily Summary (Rebuilt Fact)",
+        keyField: "Attendance_Key",
+        inputCols: [],
+        viewCols: [
+          { key: "Attendance_Key", label: "Row Key (Calc)" },
+          { key: "SYS_EMP_ID", label: "Emp ID (Parent Key)" },
+          { key: "Duty_Date", label: "Duty Date" },
+          { key: "Shift_Name", label: "Shift Name" },
+          { key: "Worked_Hours", label: "Worked Hours (Calc)" },
+          { key: "Day_Status", label: "Day Status (F7)" },
+          { key: "Day_Value", label: "Day Value (Calc)" }
+        ],
+        rows: [
+          { Attendance_Key: "9001-2026-12-04", SYS_EMP_ID: "9001", Duty_Date: "04-Dec-2026", Shift_Name: "SS_09AM_09PM", Worked_Hours: "12.00", Day_Status: "Present", Day_Value: "1" },
+          { Attendance_Key: "9005-2026-12-05", SYS_EMP_ID: "9005", Duty_Date: "05-Dec-2026", Shift_Name: "SS_09AM_09PM", Worked_Hours: "0.00", Day_Status: "Pending", Day_Value: "0" }
+        ]
+      },
+      DAM_MONTH_SUMMARY: {
+        module: "DAM", component: "MONTHLY_SUMMARY", label: "DAM_MONTH_SUMMARY · Monthly Summary (Rebuilt Fact)",
+        keyField: "Summary_Key",
+        inputCols: [],
+        viewCols: [
+          { key: "Summary_Key", label: "Row Key (Calc)" },
+          { key: "SYS_EMP_ID", label: "Emp ID (Parent Key)" },
+          { key: "Month", label: "FY Month" },
+          { key: "Employment_Days", label: "Employment Days (Calc)" },
+          { key: "Paid_Days", label: "Paid Days (Calc)" },
+          { key: "Approved_OT_Hours", label: "Approved OT Hours (Calc)" },
+          { key: "Status", label: "Status (REV-005)" }
+        ],
+        rows: [
+          { Summary_Key: "9001-2026-12", SYS_EMP_ID: "9001", Month: "09_DEC", Employment_Days: "31", Paid_Days: "29.5", Approved_OT_Hours: "4.50", Status: "READY" },
+          { Summary_Key: "9005-2026-12", SYS_EMP_ID: "9005", Month: "09_DEC", Employment_Days: "25", Paid_Days: "23.5", Approved_OT_Hours: "0.00", Status: "OPEN_REVIEWS" }
+        ]
+      }
+    };
+
+    const settingsRowsData = [
+      { Setting_ID: "ORG_SCOPE_LEVELS", Module: "SYS", Group: "Organization Scope", Value: "Company,Region,City,Area,Location,Outlet", Type: "LIST", Scope: "Global", Description: "6-level single-select organization hierarchy" },
+      { Setting_ID: "THEME_DEFAULT", Module: "SYS", Group: "Themes & Display", Value: "blue (16 themes)", Type: "TEXT", Scope: "Global", Description: "Dark side/top panels with white text; light filter cards with black text" },
+      { Setting_ID: "EMP_ID_SOURCE_DEFAULT", Module: "EMP", Group: "Employee ID Rules", Value: "AUTO", Type: "TEXT", Scope: "Company", Description: "Auto or Manual ID generation on onboarding form" },
+      { Setting_ID: "EMP_NAME_SEPARATOR", Module: "EMP", Group: "Details & Parent Fields", Value: " /// ", Type: "TEXT", Scope: "Global", Description: "Separator used by parent field EMP_Unique_Name" },
+      { Setting_ID: "SENSITIVE_UNMASK_ROLES", Module: "EMP", Group: "Masking & Privacy", Value: "HR_ADMIN", Type: "LIST", Scope: "Global", Description: "Roles allowed to view unmasked PAN, Aadhaar, Bank, UAN" },
+      { Setting_ID: "ID_MAP_PREFIX_RULES", Module: "EMP", Group: "ID Map Prefixes", Value: "MFC=RZP_EMP,CNT=RZP_CNT", Type: "LIST", Scope: "Company", Description: "External prefix mapping rules" },
+      { Setting_ID: "DAM_SHIFT_DEFAULT_BUFFERS", Module: "DAM", Group: "Shift & Margin Defaults", Value: "Display 15/0/0/0 · Match 120 · Tag 15/0/15/30", Type: "LIST", Scope: "Company", Description: "Three margin sets per shift (minutes)" },
+      { Setting_ID: "DAM_OT_MIN_MINUTES", Module: "DAM", Group: "OT & Rounding", Value: "30", Type: "NUMBER", Scope: "Location", Description: "Minimum extra minutes before OT review applies" },
+      { Setting_ID: "DAM_ABSENCE_BANDS", Module: "DAM", Group: "Absence Bands", Value: "1d / 2-5d / 6-30d / 31d+", Type: "LIST", Scope: "Company", Description: "Configurable no-punch bands and suggested actions" },
+      { Setting_ID: "APPROVER_ROLES", Module: "SYS", Group: "Approval & Lock Policy", Value: "HR_MANAGER,HR_ADMIN", Type: "LIST", Scope: "Global", Description: "HR executive submits pending; manager/admin approves" }
+    ];
+
+    let activeView = "dashboard";
+    let activeDemo = "9";
+    let toastTimer;
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    function setOptions(select, options, selectedValue) {
+      select.replaceChildren(...options.map(([value, label]) => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = label;
+        return option;
+      }));
+      if (selectedValue && options.some(([value]) => value === selectedValue)) {
+        select.value = selectedValue;
+      }
+    }
+
+    function availableScopeValues(level) {
+      if (level === "company") return [scopeState.company];
+      const parentLevel = scopeOrder[scopeOrder.indexOf(level) - 1];
+      const parentValues = scopeState[parentLevel] === "ALL"
+        ? availableScopeValues(parentLevel)
+        : [scopeState[parentLevel]];
+      return [...new Set(parentValues.flatMap(parent => (scopeChoices[level][parent] || []).map(([value]) => value)))];
+    }
+
+    function scopeOptionsFor(level) {
+      if (level === "company") return scopeChoices.company;
+      const parentLevel = scopeOrder[scopeOrder.indexOf(level) - 1];
+      const parentValues = scopeState[parentLevel] === "ALL"
+        ? availableScopeValues(parentLevel)
+        : [scopeState[parentLevel]];
+      const available = parentValues.flatMap(parent => scopeChoices[level][parent] || []);
+      const unique = [...new Map(available.map(([value, label]) => [value, [value, label]])).values()];
+      const plural = { region: "regions", city: "cities", area: "areas", location: "locations", outlet: "outlets" };
+      return [["ALL", `All ${plural[level]}`], ...unique];
+    }
+
+    function resetScopeBelow(level) {
+      const index = scopeOrder.indexOf(level);
+      scopeOrder.slice(index + 1).forEach(child => {
+        scopeState[child] = "ALL";
+      });
+    }
+
+    function appendSelectField(container, labelText, id, options, selectedValue, onChange) {
+      const field = document.createElement("div");
+      field.className = "field";
+      const label = document.createElement("label");
+      const select = document.createElement("select");
+      label.htmlFor = id;
+      label.textContent = labelText;
+      select.id = id;
+      select.setAttribute("aria-label", labelText);
+      setOptions(select, options, selectedValue);
+      select.addEventListener("change", () => onChange(select.value));
+      field.append(label, select);
+      container.append(field);
+      return select;
+    }
+
+    function selectedValuesFor(selection, options) {
+      return selection === null ? options.map(([value]) => value) : selection;
+    }
+
+    function selectionSummary(selection, options, allLabel) {
+      if (selection === null) return allLabel;
+      if (!selection.length) return "None selected";
+      const selectedLabels = options
+        .filter(([value]) => selection.includes(value))
+        .map(([, label]) => label);
+      return selectedLabels.length <= 2
+        ? selectedLabels.join(", ")
+        : `${selectedLabels.slice(0, 2).join(", ")} +${selectedLabels.length - 2}`;
+    }
+
+    function appendCheckboxFilter(container, labelText, id, options, selection, allLabel, onChange) {
+      const filter = document.createElement("details");
+      filter.className = "multi-filter";
+      filter.id = id;
+      filter.open = openMultiFilters.has(id);
+      filter.addEventListener("toggle", () => {
+        if (filter.open) openMultiFilters.add(id);
+        else openMultiFilters.delete(id);
+      });
+
+      const summary = document.createElement("summary");
+      const title = document.createElement("span");
+      title.className = "multi-filter-title";
+      title.textContent = labelText;
+      const value = document.createElement("span");
+      value.className = "multi-filter-value";
+      value.textContent = selectionSummary(selection, options, allLabel);
+      const summaryText = document.createElement("span");
+      summaryText.append(title, value);
+      summary.append(summaryText);
+
+      const optionList = document.createElement("div");
+      optionList.className = "multi-options";
+      const checkedValues = new Set(selectedValuesFor(selection, options));
+      const selectAllLabel = document.createElement("label");
+      selectAllLabel.className = "multi-option select-all";
+      const selectAll = document.createElement("input");
+      const allOptionsLabel = allLabel.replace(/^All /, "").toLowerCase();
+      selectAll.type = "checkbox";
+      selectAll.checked = selection === null;
+      selectAll.disabled = options.length === 0;
+      selectAll.setAttribute("aria-label", `Select all ${allOptionsLabel}`);
+      selectAll.addEventListener("change", () => onChange(selectAll.checked ? null : []));
+      selectAllLabel.append(selectAll, document.createTextNode(`Select all ${allOptionsLabel}`));
+      optionList.append(selectAllLabel);
+
+      options.forEach(([optionValue, optionLabel], index) => {
+        const optionLabelElement = document.createElement("label");
+        optionLabelElement.className = "multi-option";
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.value = optionValue;
+        checkbox.checked = checkedValues.has(optionValue);
+        checkbox.id = `${id}-option-${index}`;
+        checkbox.addEventListener("change", () => {
+          const nextSelection = new Set(selectedValuesFor(selection, options));
+          if (checkbox.checked) nextSelection.add(optionValue);
+          else nextSelection.delete(optionValue);
+          const nextValues = [...nextSelection];
+          onChange(nextValues.length === options.length ? null : nextValues);
+        });
+        optionLabelElement.append(checkbox, document.createTextNode(optionLabel));
+        optionList.append(optionLabelElement);
+      });
+
+      filter.append(summary, optionList);
+      container.append(filter);
+      return filter;
+    }
+
+    function availableMultiScopeValues(level) {
+      if (level === "company") return scopeChoices.company.map(([value]) => value);
+      const parentLevel = scopeOrder[scopeOrder.indexOf(level) - 1];
+      const parentSelection = multiFilterState.scope[parentLevel];
+      const parentValues = parentSelection === null
+        ? availableMultiScopeValues(parentLevel)
+        : parentSelection;
+      return [...new Set(parentValues.flatMap(parent =>
+        (scopeChoices[level][parent] || []).map(([value]) => value)
+      ))];
+    }
+
+    function multiScopeOptionsFor(level) {
+      if (level === "company") return scopeChoices.company;
+      const parentLevel = scopeOrder[scopeOrder.indexOf(level) - 1];
+      const parentSelection = multiFilterState.scope[parentLevel];
+      const parentValues = parentSelection === null
+        ? availableMultiScopeValues(parentLevel)
+        : parentSelection;
+      const available = parentValues.flatMap(parent => scopeChoices[level][parent] || []);
+      return [...new Map(available.map(([value, label]) => [value, [value, label]])).values()];
+    }
+
+    function multiContextOptionsFor(level) {
+      if (level === "engine") return contextChoices.engine;
+      if (level === "role") return contextChoices.role;
+      if (level === "module") {
+        const engines = selectedValuesFor(multiFilterState.context.engine, contextChoices.engine);
+        const modules = engines.flatMap(engine => modulesByEngine[engine] || []);
+        return [...new Map(modules.map(([value, label]) => [value, [value, label]])).values()];
+      }
+
+      const availableModules = multiContextOptionsFor("module");
+      const modules = selectedValuesFor(multiFilterState.context.module, availableModules);
+      const components = modules.flatMap(module => componentsByModule[module] || []);
+      return [...new Map(components.map(([value, label]) => [value, [value, label]])).values()];
+    }
+
+    function resetMultiScopeBelow(level) {
+      const index = scopeOrder.indexOf(level);
+      scopeOrder.slice(index + 1).forEach(child => {
+        multiFilterState.scope[child] = null;
+      });
+    }
+
+    function renderMultiScopeFields(container, levels) {
+      container.replaceChildren();
+      levels.forEach(level => {
+        const options = multiScopeOptionsFor(level);
+        const plural = {
+          company: "companies",
+          region: "regions",
+          city: "cities",
+          area: "areas",
+          location: "locations",
+          outlet: "outlets"
+        };
+        appendCheckboxFilter(
+          container,
+          scopeLabels[level],
+          `${container.id}-${level}`,
+          options,
+          multiFilterState.scope[level],
+          `All ${plural[level]}`,
+          selection => {
+            multiFilterState.scope[level] = selection;
+            resetMultiScopeBelow(level);
+            renderDemoLayout();
+            updateWorkspaceContext();
+          }
+        );
+      });
+    }
+
+    function renderMultiContextFields(container, levels) {
+      container.replaceChildren();
+      levels.forEach(level => {
+        const options = multiContextOptionsFor(level);
+        const allLabel = level === "role" ? "All roles" : `All ${level}s`;
+        appendCheckboxFilter(
+          container,
+          level.charAt(0).toUpperCase() + level.slice(1),
+          `${container.id}-${level}`,
+          options,
+          multiFilterState.context[level],
+          allLabel,
+          selection => {
+            multiFilterState.context[level] = selection;
+            if (level === "engine") {
+              multiFilterState.context.module = null;
+              multiFilterState.context.component = null;
+            } else if (level === "module") {
+              multiFilterState.context.component = null;
+            }
+            renderDemoLayout();
+            updateWorkspaceContext();
+          }
+        );
+      });
+    }
+
+    function contextOptionsFor(level) {
+      if (level === "engine") return contextChoices.engine;
+      if (level === "role") return demoLayouts[activeDemo]?.useFiveItemWorkspace ? combinedRoleChoices : contextChoices.role;
+      if (level === "module") return modulesByEngine[contextState.engine];
+      if (demoLayouts[activeDemo]?.useFiveItemWorkspace && contextState.module === "EMP") {
+        return [...componentsByModule.EMP, ["PLACEMENT", "Employee Placement"]];
+      }
+      return componentsByModule[contextState.module];
+    }
+
+    function renderContextFields(container, levels) {
+      container.replaceChildren();
+      levels.forEach(level => {
+        appendSelectField(
+          container,
+          level.charAt(0).toUpperCase() + level.slice(1),
+          `${container.id}-${level}`,
+          contextOptionsFor(level),
+          contextState[level],
+          value => {
+            contextState[level] = value;
+            if (level === "engine") {
+              contextState.module = modulesByEngine[value][0][0];
+              contextState.component = componentsByModule[contextState.module][0][0];
+            } else if (level === "module") {
+              contextState.component = componentsByModule[value][0][0];
+            }
+            if (demoLayouts[activeDemo]?.useFiveItemWorkspace) {
+              const matchingTable = Object.entries(dataTableSchemas).find(([, def]) =>
+                def.module === contextState.module && def.component === contextState.component
+              ) || Object.entries(dataTableSchemas).find(([, def]) => def.module === contextState.module);
+              if (matchingTable) workspaceV9State.selectedTable = matchingTable[0];
+            }
+            renderDemoLayout();
+            updateWorkspaceContext();
+          }
+        );
+      });
+    }
+
+    function renderItemFilter(container, id) {
+      const options = demoLayouts[activeDemo]?.useFiveItemWorkspace
+        ? fiveItemChoices
+        : Object.entries(viewCopy).map(([value, [label]]) => [value, label]);
+      appendSelectField(container, "Item", id, options, activeView, setView).dataset.itemPicker = "true";
+    }
+
+    function renderMultiItemFilter(container, id) {
+      const options = Object.entries(viewCopy).map(([value, [label]]) => [value, label]);
+      appendCheckboxFilter(
+        container,
+        "Item",
+        id,
+        options,
+        multiFilterState.context.item,
+        "All items",
+        selection => {
+          multiFilterState.context.item = selection;
+          renderDemoLayout();
+        }
+      );
+    }
+
+    function updateScopeSummary() {
+      const config = demoLayouts[activeDemo];
+      if (config.multiSelect) {
+        const companyOptions = multiScopeOptionsFor("company");
+        const companyName = selectionSummary(multiFilterState.scope.company, companyOptions, "All companies");
+        const activeFilters = config.organizationLevels.slice(1)
+          .filter(level => multiFilterState.scope[level] !== null)
+          .map(level => `${scopeLabels[level]}: ${selectionSummary(
+            multiFilterState.scope[level],
+            multiScopeOptionsFor(level),
+            `All ${level}s`
+          )}`);
+        const summary = activeFilters.length
+          ? `${companyName} · ${activeFilters.join(" · ")}`
+          : `${companyName} · All selected levels`;
+        document.getElementById("scopeSummary").textContent = `Current scope: ${summary}`;
+        return;
+      }
+
+      const companyName = scopeChoices.company.find(([value]) => value === scopeState.company)[1];
+      const activeFilters = config.organizationLevels.slice(1)
+        .filter(level => scopeState[level] !== "ALL")
+        .map(level => `${scopeLabels[level]}: ${scopeOptionsFor(level).find(([value]) => value === scopeState[level])?.[1] || scopeState[level]}`);
+      const summary = activeFilters.length
+        ? `${companyName} · ${activeFilters.join(" · ")}`
+        : `${companyName} · All selected levels`;
+      document.getElementById("scopeSummary").textContent = `Current scope: ${summary}`;
+    }
+
+    function renderScopeFields(container, levels) {
+      container.replaceChildren();
+      levels.forEach(level => {
+        const options = scopeOptionsFor(level);
+        if (level !== "company" && !options.some(([value]) => value === scopeState[level])) {
+          scopeState[level] = "ALL";
+        }
+        appendSelectField(container, scopeLabels[level], `${container.id}-${level}`, options, scopeState[level], value => {
+          scopeState[level] = value;
+          resetScopeBelow(level);
+          renderDemoLayout();
+          updateWorkspaceContext();
+        });
+      });
+    }
+
+    function renderDemoLayout() {
+      const config = demoLayouts[activeDemo];
+      const appShell = document.getElementById("appShell");
+      const sidePanel = document.getElementById("sidePanel");
+      const sidebarFilters = document.getElementById("sidebarFilters");
+      const organizationGroup = document.getElementById("sidebarOrganizationGroup");
+      const workspaceGroup = document.getElementById("sidebarWorkspaceGroup");
+      const itemGroup = document.getElementById("sidebarItemGroup");
+      const sideNavigation = document.getElementById("sideNavigation");
+      const sideFields = document.getElementById("sidebarFilterFields");
+      const organizationFields = document.getElementById("sidebarOrganizationFields");
+      const itemFields = document.getElementById("sidebarItemFields");
+      const topScopeBar = document.getElementById("topScopeBar");
+      const secondScopeBar = document.getElementById("secondScopeBar");
+      const secondFields = document.getElementById("secondScopeFields");
+
+      appShell.classList.toggle("sidebar-collapsed", !config.sidebar);
+      appShell.dataset.demo = activeDemo;
+      sidePanel.hidden = !config.sidebar;
+      organizationGroup.hidden = config.sidebarOrganizationLevels.length === 0;
+      workspaceGroup.hidden = config.sideContext.length === 0;
+      itemGroup.hidden = !config.sideItem;
+      sidebarFilters.hidden = organizationGroup.hidden && workspaceGroup.hidden && itemGroup.hidden;
+      sideNavigation.hidden = !config.staticItem;
+      topScopeBar.hidden = config.topOrganizationLevels.length === 0;
+      document.getElementById("topScopeHeading").textContent = config.topHeading;
+      document.getElementById("secondScopeHeading").textContent = config.secondHeading;
+      secondScopeBar.hidden = config.secondContext.length === 0 && !config.secondItem;
+
+      if (config.multiSelect) {
+        renderMultiScopeFields(document.getElementById("topScopeFields"), config.topOrganizationLevels);
+        renderMultiScopeFields(organizationFields, config.sidebarOrganizationLevels);
+      } else {
+        renderScopeFields(document.getElementById("topScopeFields"), config.topOrganizationLevels);
+        renderScopeFields(organizationFields, config.sidebarOrganizationLevels);
+      }
+      sideFields.replaceChildren();
+      itemFields.replaceChildren();
+      if (config.multiSelect) renderMultiContextFields(sideFields, config.sideContext);
+      else renderContextFields(sideFields, config.sideContext);
+      if (config.sideItem) {
+        if (config.multiSelect) renderMultiItemFilter(itemFields, "sidebar-item-picker");
+        else renderItemFilter(itemFields, "sidebar-item-picker");
+      }
+
+      if (config.multiSelect) renderMultiContextFields(secondFields, config.secondContext);
+      else renderContextFields(secondFields, config.secondContext);
+      if (config.secondItem) {
+        if (config.multiSelect) renderMultiItemFilter(secondFields, "second-item-picker");
+        else renderItemFilter(secondFields, "second-item-picker");
+      }
+      updateScopeSummary();
+    }
+
+    function setDemoLayout(demo) {
+      if (!demoLayouts[demo]) return;
+      activeDemo = demo;
+      document.getElementById("demoPicker").value = demo;
+      const config = demoLayouts[demo];
+      if (config.useFiveItemWorkspace) {
+        if (activeView === "actions") activeView = "action";
+        else if (activeView === "reports") { activeView = "data"; workspaceV9State.dataTab = "standard"; }
+        else if (activeView === "custom") { activeView = "data"; workspaceV9State.dataTab = "custom"; }
+        else if (activeView === "history") { activeView = "data"; workspaceV9State.dataTab = "history"; }
+      } else {
+        if (activeView === "action") activeView = "actions";
+        if (contextState.module === "EMP" && contextState.component === "PLACEMENT") {
+          contextState.component = "REGISTRATION";
+        }
+      }
+      [
+        ["sidebarOrganizationGroup", config.organizationExpandable],
+        ["sidebarWorkspaceGroup", config.workspaceExpandable],
+        ["sidebarItemGroup", config.itemExpandable]
+      ].forEach(([id, expandable]) => {
+        const group = document.getElementById(id);
+        group.dataset.collapsible = String(expandable);
+        group.open = !expandable;
+      });
+      if (!config.organizationLevels.includes("outlet")) scopeState.outlet = "ALL";
+      renderDemoLayout();
+      updateWorkspaceContext();
+    }
+
+    function scopeSummaryString() {
+      const companyName = scopeChoices.company.find(([value]) => value === scopeState.company)[1];
+      const parts = [companyName];
+      scopeOrder.slice(1).forEach(level => {
+        if (scopeState[level] !== "ALL") {
+          const found = scopeOptionsFor(level).find(([value]) => value === scopeState[level]);
+          parts.push(found ? found[1] : scopeState[level]);
+        }
+      });
+      return parts.join(" · ");
+    }
+
+    function availableTablesForScope() {
+      const all = Object.entries(dataTableSchemas);
+      const mod = contextState.module;
+      const filtered = all.filter(([, def]) => def.module === mod);
+      return filtered.length ? filtered : all;
+    }
+
+    function openDemoModal(eyebrow, title, bodyHtml, footHtml) {
+      document.getElementById("demoModalEyebrow").textContent = eyebrow;
+      document.getElementById("demoModalTitle").textContent = title;
+      document.getElementById("demoModalBody").innerHTML = bodyHtml;
+      document.getElementById("demoModalFoot").innerHTML = footHtml;
+      document.getElementById("demoModalBackdrop").hidden = false;
+    }
+
+    function closeDemoModal() {
+      document.getElementById("demoModalBackdrop").hidden = true;
+    }
+
+    function openTemplateOrTransferModal(kind, targetLabel, cols, isReportPolicy) {
+      const colPills = cols.map(c => `<span class="pill-chip soft">${c}</span>`).join("");
+      const body = kind === "import" && isReportPolicy
+        ? `<div class="notice" style="margin-bottom:0">
+             <strong>Design Suggestion · Report Import Policy</strong><br>
+             Reports and Custom Reports are rebuilt/joined views, not stored tables. Recommended behavior: <b>allow Import only on Data Fact (and Settings)</b>, while keeping <b>Download Template</b> on Reports so users can download an editable input template and upload it via <b>Data Fact → Import</b> (or <b>Action → Import</b>).
+           </div>
+           <div class="field-grid">
+             <div class="view-kv"><span>Target</span><strong>${targetLabel}</strong></div>
+             <div class="view-kv"><span>Input columns for source upload</span><div class="action-btn-meta" style="margin-top:6px">${colPills}</div></div>
+           </div>`
+        : `<div class="notice" style="margin-bottom:0">
+             <strong>${kind === "template" ? "Download Upload Template" : kind === "import" ? "Import Data File" : "Export Current View"}</strong> · ${targetLabel}<br>
+             Scope: ${scopeSummaryString()} · Role: ${combinedRoleChoices.find(([v]) => v === contextState.role)?.[1] || contextState.role}
+           </div>
+           <div>
+             <div style="font-size:12px;font-weight:800;margin-bottom:8px">${kind === "template" ? "Editable User-Input Columns Only (calculated & system keys excluded where auto-generated):" : "Columns included:"}</div>
+             <div class="action-btn-meta">${colPills}</div>
+           </div>
+           ${kind === "import" ? `<div class="field"><label for="v9ImportFile">Select CSV / XLSX file (preview only)</label><input id="v9ImportFile" type="file" accept=".csv,.xlsx"></div>` : ""}`;
+      const foot = `<button class="button" data-close-modal>Cancel</button>` +
+        (kind === "import" && isReportPolicy
+          ? `<button class="button" id="v9SwitchToFactImport">Open Data Fact → Import</button>`
+          : `<button class="button primary" id="v9ConfirmTransfer">${kind === "template" ? "Download Template CSV" : kind === "import" ? "Validate & Submit Import" : "Download Export CSV"}</button>`);
+      openDemoModal("DATA TRANSFER", `${kind === "template" ? "Template Download" : kind === "import" ? "Import" : "Export"} · ${targetLabel}`, body, foot);
+      document.querySelectorAll("[data-close-modal]").forEach(b => b.addEventListener("click", closeDemoModal));
+      const transferBtn = document.getElementById("v9ConfirmTransfer");
+      if (transferBtn) {
+        transferBtn.addEventListener("click", () => {
+          closeDemoModal();
+          showToast(`${kind === "template" ? "Template downloaded" : kind === "import" ? "Import validated & queued for review" : "Export downloaded"} for ${targetLabel} (demo).`);
+        });
+      }
+      const goFactBtn = document.getElementById("v9SwitchToFactImport");
+      if (goFactBtn) {
+        goFactBtn.addEventListener("click", () => {
+          closeDemoModal();
+          workspaceV9State.dataTab = "fact";
+          setView("data");
+          showToast("Switched to Data Fact for source table Import.");
+        });
+      }
+    }
+
+    function openSettingEditModal(settingId) {
+      const s = settingsRowsData.find(x => x.Setting_ID === settingId);
+      if (!s) return;
+      const bodyHtml = `
+        <div class="edit-block">
+          <div class="block-banner">
+            <span>Edit Block · Setting Input</span>
+            <span class="pill-chip">${s.Type}</span>
+          </div>
+          <div class="row-edit-grid header">
+            <div>Setting Column</div><div>Current Value</div><div>New Value</div>
+          </div>
+          <div class="row-edit-grid">
+            <div><strong>Value</strong><div class="field-help" style="margin-top:2px">${s.Setting_ID}</div></div>
+            <div><span class="pill-chip">${s.Value}</span></div>
+            <div><input id="v9SettingNewVal" value="${s.Value}"></div>
+          </div>
+          <div class="row-edit-grid">
+            <div><strong>Description</strong></div>
+            <div><span class="pill-chip">${s.Description}</span></div>
+            <div><input id="v9SettingNewDesc" value="${s.Description}"></div>
+          </div>
+        </div>
+        <div class="view-block">
+          <div class="block-banner"><span>View Block (Lower) · Metadata (Read-Only)</span></div>
+          <div class="view-block-grid">
+            <div class="view-kv"><span>Setting ID</span><strong>${s.Setting_ID}</strong></div>
+            <div class="view-kv"><span>Module</span><strong>${s.Module}</strong></div>
+            <div class="view-kv"><span>Group</span><strong>${s.Group}</strong></div>
+            <div class="view-kv"><span>Scope</span><strong>${s.Scope}</strong></div>
+          </div>
+        </div>`;
+      const footHtml = `<button class="button" data-close-modal>Cancel</button><button class="button primary" id="v9SaveSettingEdit">Save Setting</button>`;
+      openDemoModal("SETTINGS", `Edit Setting · ${s.Setting_ID}`, bodyHtml, footHtml);
+      document.querySelectorAll("[data-close-modal]").forEach(b => b.addEventListener("click", closeDemoModal));
+      document.getElementById("v9SaveSettingEdit").addEventListener("click", () => {
+        s.Value = document.getElementById("v9SettingNewVal").value;
+        s.Description = document.getElementById("v9SettingNewDesc").value;
+        closeDemoModal();
+        setView("settings");
+        showToast(`Setting ${s.Setting_ID} updated (approval rules apply).`);
+      });
+    }
+
+    function openTwoBlockRowEditModal(tableKey, rowIndex, customTitle) {
+      const schema = dataTableSchemas[tableKey] || dataTableSchemas.EMP_EMPLOYEE;
+      const row = schema.rows[rowIndex] || schema.rows[0];
+      const rowKeyVal = row[schema.keyField] || "ROW";
+      const renderModalContent = () => {
+        const inputRowsHtml = schema.inputCols.length
+          ? schema.inputCols.map(col => {
+              const cur = row[col.key] ?? "";
+              const control = col.type === "select"
+                ? `<select data-edit-col="${col.key}">${col.options.map(opt => `<option value="${opt}" ${opt === cur ? "selected" : ""}>${opt || "(Blank)"}</option>`).join("")}</select>`
+                : `<input type="${col.type === "date" ? "date" : "text"}" data-edit-col="${col.key}" value="${cur}">`;
+              return `<div class="row-edit-grid" data-edit-row="${col.key}">
+                <div><strong>${col.label}${col.req ? " *" : ""}</strong><div class="field-help" style="margin-top:2px">${col.key}</div></div>
+                <div><span class="pill-chip">${cur || "—"}</span></div>
+                <div>${control}</div>
+              </div>`;
+            }).join("")
+          : `<div style="padding:14px;font-size:13px;color:var(--muted)">This rebuilt fact table has 0 user-input columns (read-only). Use source tables in Data Fact or Action to modify facts.</div>`;
+
+        const viewCardsHtml = schema.viewCols.map(col => `
+          <div class="view-kv">
+            <span>${col.label}</span>
+            <strong>${row[col.key] || "—"}</strong>
+          </div>`).join("");
+
+        const bodyHtml = `
+          <div class="edit-block">
+            <div class="block-banner">
+              <span>Edit Block · User Input Columns Only (${schema.inputCols.length} fields)</span>
+              <span class="pill-chip">Editable</span>
+            </div>
+            <div class="row-edit-grid header">
+              <div>Table Column (Left)</div>
+              <div>Current Value</div>
+              <div>New Value</div>
+            </div>
+            ${inputRowsHtml}
+          </div>
+          <div class="view-block">
+            <div class="block-banner">
+              <span>View Block (Lower) · Calculated & Other Table Columns (Read-Only)</span>
+              <button class="row-action" id="v9ToggleViewBlock" style="font-size:12px;padding:3px 9px">${workspaceV9State.showViewBlockInEdit ? "Hide view block" : "Show view block"}</button>
+            </div>
+            ${workspaceV9State.showViewBlockInEdit
+              ? `<div class="view-block-grid">${viewCardsHtml}</div>`
+              : `<div style="padding:12px 14px;font-size:12px;color:var(--muted)">View block hidden — showing strictly user-input columns only.</div>`}
+          </div>
+          <div class="field">
+            <label for="v9EditReason">Change Reason (logged to History)</label>
+            <input id="v9EditReason" placeholder="Enter reason for audit log and approval...">
+          </div>`;
+
+        const footHtml = `
+          <span style="margin-right:auto;font-size:12px">Role: <b>${combinedRoleChoices.find(([v]) => v === contextState.role)?.[1] || contextState.role}</b> · Pending approval if HR executive</span>
+          <button class="button" data-close-modal>Cancel</button>
+          ${schema.inputCols.length ? `<button class="button primary" id="v9SaveRowEdit">Save Changes</button>` : ""}`;
+
+        openDemoModal(customTitle || schema.label, `Row Edit · ${rowKeyVal}`, bodyHtml, footHtml);
+        document.querySelectorAll("[data-close-modal]").forEach(b => b.addEventListener("click", closeDemoModal));
+        document.getElementById("v9ToggleViewBlock").addEventListener("click", () => {
+          workspaceV9State.showViewBlockInEdit = !workspaceV9State.showViewBlockInEdit;
+          renderModalContent();
+        });
+        document.querySelectorAll("[data-edit-col]").forEach(el => {
+          el.addEventListener("input", () => {
+            const key = el.dataset.editCol;
+            const changed = el.value !== (row[key] ?? "");
+            document.querySelector(`[data-edit-row="${key}"]`)?.classList.toggle("changed", changed);
+          });
+        });
+        const saveBtn = document.getElementById("v9SaveRowEdit");
+        if (saveBtn) {
+          saveBtn.addEventListener("click", () => {
+            document.querySelectorAll("[data-edit-col]").forEach(el => {
+              row[el.dataset.editCol] = el.value;
+            });
+            closeDemoModal();
+            setView(activeView);
+            showToast(`Saved ${rowKeyVal} changes (submitted in demo mode).`);
+          });
+        }
+      };
+      renderModalContent();
+    }
+
+    function openActionPromptModal(actionId) {
+      const item = actionCatalog.find(a => a.id === actionId) || actionCatalog[0];
+      const parentList = item.parentCheck.map(p => `<div class="parent-check-item">${p}</div>`).join("");
+      const bodyHtml = `
+        <div class="notice" style="margin-bottom:0">
+          <strong>${item.title}</strong> · Target table <code>${item.table}</code><br>${item.desc}
+        </div>
+        <div class="parent-check-box" style="margin-top:0">
+          <strong style="font-size:12px;text-transform:uppercase">Parent & Calculated Field Check</strong>
+          <div class="parent-check-grid">${parentList}</div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:800;margin-bottom:8px;text-transform:uppercase">Choose operation for ${item.title}:</div>
+          <div class="action-choice-grid">
+            <button class="action-choice-btn" data-act-op="add"><strong>＋ Add</strong><span>Create new record with input fields only</span></button>
+            <button class="action-choice-btn" data-act-op="edit"><strong>✎ Edit</strong><span>Open 2-block Edit + View popup</span></button>
+            <button class="action-choice-btn" data-act-op="import"><strong>⇧ Import</strong><span>Bulk upload CSV / XLSX</span></button>
+            <button class="action-choice-btn" data-act-op="template"><strong>⇩ Template Download</strong><span>Get input-only upload template</span></button>
+            <button class="action-choice-btn" data-act-op="export"><strong>↗ Export</strong><span>Download current scoped rows</span></button>
+          </div>
+        </div>`;
+      openDemoModal("ACTION OPERATIONS", item.title, bodyHtml, `<button class="button" data-close-modal>Close</button>`);
+      document.querySelectorAll("[data-close-modal]").forEach(b => b.addEventListener("click", closeDemoModal));
+      document.querySelectorAll("[data-act-op]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const op = btn.dataset.actOp;
+          const mappedTable = dataTableSchemas[item.table] ? item.table : "EMP_EMPLOYEE";
+          if (op === "edit" || op === "add") {
+            openTwoBlockRowEditModal(mappedTable, 0, `${item.title} · ${op === "add" ? "Add New" : "Edit Row"}`);
+          } else if (op === "template") {
+            openTemplateOrTransferModal("template", item.title, item.templateCols, false);
+          } else if (op === "import") {
+            openTemplateOrTransferModal("import", item.title, item.templateCols, false);
+          } else {
+            openTemplateOrTransferModal("export", item.title, item.templateCols, false);
+          }
+        });
+      });
+    }
+
+    function openBuildCustomReviewModal() {
+      const bodyHtml = `
+        <div class="field-grid">
+          <div class="field"><label for="crName">Custom Review Name</label><input id="crName" value="Bank IFSC & Account Check"></div>
+          <div class="field"><label for="crSource">Source Table / Report</label><select id="crSource"><option>EMP_DETAIL · Bank</option><option>EMP_DETAIL · UAN</option><option>DAM_REVIEW · Punch Review</option><option>DAM_ATTENDANCE · Daily Summary</option></select></div>
+          <div class="field"><label for="crCond">Trigger Condition</label><input id="crCond" value="Bank_Account_Number is blank OR IFSC_Code length != 11"></div>
+          <div class="field"><label for="crAi">AI Suggested Action Rule</label><select id="crAi"><option>Auto-suggest Edit Bank Details</option><option>Suggest Nearest Match / Band Default</option><option>Flag for HR Manager Approval</option></select></div>
+          <div class="field"><label for="crActions">Allowed Reviewer Actions</label><input id="crActions" value="Edit Field, Approve AI Suggestion, Dismiss"></div>
+        </div>`;
+      const footHtml = `<button class="button" data-close-modal>Cancel</button><button class="button primary" id="v9SaveCustomReview">Save Custom Review</button>`;
+      openDemoModal("CUSTOM REVIEW BUILDER", "Build Custom Review Rule", bodyHtml, footHtml);
+      document.querySelectorAll("[data-close-modal]").forEach(b => b.addEventListener("click", closeDemoModal));
+      document.getElementById("v9SaveCustomReview").addEventListener("click", () => {
+        workspaceV9State.customReviews.unshift({
+          id: `CR-0${workspaceV9State.customReviews.length + 1}`,
+          name: document.getElementById("crName").value || "New Custom Review",
+          source: document.getElementById("crSource").value,
+          condition: document.getElementById("crCond").value,
+          aiRule: document.getElementById("crAi").value,
+          actions: document.getElementById("crActions").value,
+          openCount: 2
+        });
+        workspaceV9State.reviewTab = "custom";
+        closeDemoModal();
+        setView("review");
+        showToast("Custom review rule added to Review queue.");
+      });
+    }
+
+    function renderWorkspaceV9(view) {
+      const mod = contextState.module;
+      const activeRoleLabel = combinedRoleChoices.find(([v]) => v === contextState.role)?.[1] || contextState.role;
+      const scopeLine = scopeSummaryString();
+
+      if (view === "dashboard") {
+        const isDam = mod === "DAM";
+        const kpis = isDam
+          ? [["Employees Rostered", "42", "Across active groups"], ["Open Punch Reviews", "07", "2 AI suggestions ready"], ["Pending OT Approvals", "04", "Awaiting manager review"], ["Unlocked Weeks", "02", "Clean lock checks"]]
+          : [["Active Employees", "248", "↑ 4 this month"], ["Open ID Maps", "236", "12 missing mappings"], ["Pending Approvals", "08", "HR executive edits"], ["Missing Details / Checks", "03", "Bank / UAN / Joining"]];
+        const keyReports = isDam
+          ? [["Daily Attendance Summary", "Present, Half day, Leave, Absent & OT status", "DAM_ATTENDANCE"], ["Monthly Payroll Summary", "Paid days & lock readiness per employee", "DAM_MONTH_SUMMARY"], ["Roster Print Sheet", "Weekly shift schedule with display margins", "DAM_DUTY_SETUP"]]
+          : [["Employees without Open ID Map", "Find missing Attendo or Razorpay mappings", "EMP_ID_MAP"], ["Missing Bank or UAN Details", "Compliance readiness (sensitive masked)", "EMP_DETAIL_UAN"], ["Employees without Joining Date", "Lifecycle spell gaps before payroll", "EMP_SPELL"]];
+        const favHtml = workspaceV9State.favourites.map((f, idx) => `
+          <button class="fav-link" data-fav-idx="${idx}">
+            <span>★ ${f.label}</span>
+            <span class="pill-chip soft">${f.item.toUpperCase()}</span>
+          </button>`).join("");
+        return `
+          <div class="grid stats">
+            ${kpis.map(([l, v, f]) => `<article class="card"><div class="stat-label">${l}</div><div class="stat-value">${v}</div><div class="stat-foot">${f}</div></article>`).join("")}
+          </div>
+          <div class="grid two-col">
+            <article class="card">
+              <div class="card-title-row"><h2>Key reports</h2><button class="small-link" data-v9-go-data="standard">Open all reports →</button></div>
+              <div class="report-list">
+                ${keyReports.map(([name, desc, tbl]) => `
+                  <div class="report-item">
+                    <div><strong>${name}</strong><span>${desc}</span></div>
+                    <div class="btn-group-3">
+                      <button class="row-action" data-v9-run-report="${name}">Run</button>
+                      <button class="row-action" data-v9-open-table="${tbl}">Data</button>
+                    </div>
+                  </div>`).join("")}
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-title-row"><h2>Favourites links</h2><span class="badge info">Quick access</span></div>
+              <div class="fav-grid">${favHtml}</div>
+              <div class="footnote" style="margin-top:12px">Role context: <b>${activeRoleLabel}</b> (role-based screen configuration deferred to next step).</div>
+            </article>
+          </div>`;
+      }
+
+      if (view === "action") {
+        const selected = actionCatalog.find(a => a.id === workspaceV9State.selectedActionId) || actionCatalog[0];
+        const rawGroups = [...new Set(actionCatalog.map(a => a.group))];
+        const groups = mod === "DAM"
+          ? [...rawGroups.filter(g => g === "Attendance Actions"), ...rawGroups.filter(g => g !== "Attendance Actions")]
+          : rawGroups;
+        const groupBlocks = groups.map(g => {
+          const cards = actionCatalog.filter(a => a.group === g).map(a => `
+            <button class="action-btn-card ${a.id === selected.id ? "selected" : ""}" data-v9-action="${a.id}">
+              <strong>${a.title}</strong>
+              <span>${a.desc}</span>
+              <div class="action-btn-meta">
+                <span class="pill-chip soft">${a.module}</span>
+                <span class="pill-chip">Add · Edit · Import · Template · Export</span>
+              </div>
+            </button>`).join("");
+          return `<article class="card" style="margin-bottom:16px">
+            <div class="card-title-row"><h2>${g}</h2><span class="badge info">Click any button to choose Add / Edit / Import / Template / Export</span></div>
+            <div class="action-section-grid">${cards}</div>
+          </article>`;
+        }).join("");
+
+        return `
+          <div class="parent-check-box" style="margin-top:0;margin-bottom:16px">
+            <div class="split-head" style="margin-bottom:6px">
+              <strong>Selected Action Parent-Field Check · ${selected.title}</strong>
+              <button class="button primary" data-v9-action="${selected.id}">Open 5 Actions (Add / Edit / Import / Template / Export)</button>
+            </div>
+            <div class="parent-check-grid">
+              ${selected.parentCheck.map(p => `<div class="parent-check-item">${p}</div>`).join("")}
+            </div>
+          </div>
+          ${groupBlocks}`;
+      }
+
+      if (view === "review") {
+        const tab = workspaceV9State.reviewTab;
+        const tabs = [["all", "All Review Items"], ["approvals", "Approvals"], ["reports", "Report Actions"], ["ai", "AI Suggested Actions"], ["custom", "Custom Reviews"]];
+        const subtabsHtml = `<div class="subtabs" role="tablist">${tabs.map(([k, l]) => `<button class="subtab" role="tab" aria-selected="${tab === k}" data-v9-revtab="${k}">${l}</button>`).join("")}
+          <span style="flex:1"></span>
+          <button class="button primary" id="v9BuildCustomReviewBtn">＋ Build Custom Review</button>
+        </div>`;
+
+        const showApprovals = tab === "all" || tab === "approvals";
+        const showReports = tab === "all" || tab === "reports";
+        const showAi = tab === "all" || tab === "ai";
+        const showCustom = tab === "all" || tab === "custom";
+
+        return `
+          <div class="grid stats">
+            <article class="card"><div class="stat-label">Maker-Checker Approvals</div><div class="stat-value">05</div><div class="stat-foot">HR Executive submissions</div></article>
+            <article class="card"><div class="stat-label">Report Items Needing Action</div><div class="stat-value">04</div><div class="stat-foot">Direct action from report</div></article>
+            <article class="card"><div class="stat-label">AI Suggested Actions</div><div class="stat-value">03</div><div class="stat-foot">Ready to approve or override</div></article>
+            <article class="card"><div class="stat-label">Custom Review Rules</div><div class="stat-value">0${workspaceV9State.customReviews.length}</div><div class="stat-foot">User-built review checks</div></article>
+          </div>
+          <article class="card">
+            ${subtabsHtml}
+            ${showAi ? `
+              <div style="margin-bottom:18px">
+                <div class="card-title-row"><h2>AI Suggested Action Approvals</h2><span class="badge info">AI Assist</span></div>
+                <div class="table-wrap"><table><thead><tr><th>Item</th><th>Employee</th><th>Finding</th><th>AI Suggested Action</th><th>Action</th></tr></thead><tbody>
+                  <tr><td><strong>JOINING_MISMATCH</strong></td><td>9005 · Demo Employee 9005</td><td>Punches on 03–05 Dec before joining 07-Dec</td><td><span class="badge ok">Set Joining Date = 03-Dec-2026 (96%)</span></td><td><button class="row-action" data-toast="AI suggested joining date approved (demo).">Approve AI</button> <button class="row-action" data-v9-edit="EMP_SPELL:2">Override</button></td></tr>
+                  <tr><td><strong>Shift mismatch</strong></td><td>9004 · Demo Employee 9004</td><td>Punches 15:02–01:05 (+1) vs 09:00–21:00</td><td><span class="badge ok">Change shift → SS_03PM_01AM until 13-Dec (94%)</span></td><td><button class="row-action" data-toast="AI suggested shift change approved (demo).">Approve AI</button> <button class="row-action" data-v9-edit="DAM_REVIEW:0">Override</button></td></tr>
+                  <tr><td><strong>Absence Band</strong></td><td>9002 · Demo Employee 9002</td><td>4 rostered days with no punch (2–5d band)</td><td><span class="badge pending">Band Default: Review Leave / Week off</span></td><td><button class="row-action" data-toast="AI band suggestion opened (demo).">Approve AI</button> <button class="row-action" data-v9-edit="DAM_REVIEW:1">Edit</button></td></tr>
+                </tbody></table></div>
+              </div>` : ""}
+            ${showApprovals ? `
+              <div style="margin-bottom:18px">
+                <div class="card-title-row"><h2>Pending Approvals (Maker → Checker)</h2><span class="badge pending">5 pending</span></div>
+                <div class="table-wrap"><table><thead><tr><th>Change ID</th><th>Table · Employee</th><th>Field</th><th>Proposed Change</th><th>By</th><th>Decision</th></tr></thead><tbody>
+                  <tr><td><strong>CHG-000104</strong></td><td>Details · Bank · 9001</td><td>IFSC_Code</td><td>DEMO000101 → DEMO000199</td><td>HR Executive</td><td><button class="row-action" data-toast="Change CHG-000104 approved (demo).">Approve</button> <button class="row-action" data-toast="Change CHG-000104 rejected (demo).">Reject</button></td></tr>
+                  <tr><td><strong>CHG-000105</strong></td><td>EMP_ID_MAP · 9004</td><td>External_Name</td><td>Demo Emp 9004 → Demo Employee 9004</td><td>HR Executive</td><td><button class="row-action" data-toast="Change CHG-000105 approved (demo).">Approve</button> <button class="row-action" data-toast="Change CHG-000105 rejected (demo).">Reject</button></td></tr>
+                </tbody></table></div>
+              </div>` : ""}
+            ${showReports ? `
+              <div style="margin-bottom:18px">
+                <div class="card-title-row"><h2>Report Action Queue (Reports requiring direct action)</h2><span class="badge alert">4 items</span></div>
+                <div class="table-wrap"><table><thead><tr><th>Report Source</th><th>Employee</th><th>Issue</th><th>Direct Action</th></tr></thead><tbody>
+                  <tr><td><strong>Missing UAN / Compliance</strong></td><td>9003 · Demo Employee 9003</td><td>UAN is blank</td><td><button class="row-action" data-v9-edit="EMP_DETAIL_UAN:1">Enter UAN</button></td></tr>
+                  <tr><td><strong>Missing ID Map</strong></td><td>9003 · Demo Employee 9003</td><td>No open Attendo mapping</td><td><button class="row-action" data-v9-action="emp-idmap">Map ID</button></td></tr>
+                </tbody></table></div>
+              </div>` : ""}
+            ${showCustom ? `
+              <div>
+                <div class="card-title-row"><h2>Custom Review Rules</h2><span class="badge info">${workspaceV9State.customReviews.length} active</span></div>
+                <div class="table-wrap"><table><thead><tr><th>ID</th><th>Review Name</th><th>Source</th><th>Condition</th><th>AI Rule</th><th>Open</th><th></th></tr></thead><tbody>
+                  ${workspaceV9State.customReviews.map(cr => `
+                    <tr><td><strong>${cr.id}</strong></td><td>${cr.name}</td><td>${cr.source}</td><td>${cr.condition}</td><td>${cr.aiRule}</td><td><span class="badge alert">${cr.openCount}</span></td><td><button class="row-action" data-toast="Opened custom review ${cr.id} items.">Run Review</button></td></tr>`).join("")}
+                </tbody></table></div>
+              </div>` : ""}
+          </article>`;
+      }
+
+      if (view === "data") {
+        const dtab = workspaceV9State.dataTab;
+        const dataTabs = [["fact", "Data Fact"], ["standard", "Standard Report"], ["custom", "Custom Report"], ["history", "History"]];
+        const subtabsHtml = `<div class="subtabs" role="tablist">${dataTabs.map(([k, l]) => `<button class="subtab" role="tab" aria-selected="${dtab === k}" data-v9-datatab="${k}">${l}</button>`).join("")}</div>`;
+
+        if (dtab === "fact") {
+          const tables = availableTablesForScope();
+          if (!tables.some(([k]) => k === workspaceV9State.selectedTable)) {
+            workspaceV9State.selectedTable = tables[0][0];
+          }
+          const schema = dataTableSchemas[workspaceV9State.selectedTable];
+          const tableSelectHtml = `<select id="v9TableSelect" aria-label="Select data table" style="min-height:38px;padding:0 10px;border:1px solid var(--theme-border);border-radius:9px;background:#fff;font-weight:700">${tables.map(([k, def]) => `<option value="${k}" ${k === workspaceV9State.selectedTable ? "selected" : ""}>${def.label}</option>`).join("")}</select>`;
+          const displayCols = [...schema.viewCols.slice(0, 2), ...schema.inputCols.slice(0, 4)];
+          const headerHtml = displayCols.map(c => `<th>${c.label} ⇅</th>`).join("") + `<th></th>`;
+          const rowsHtml = schema.rows.map((r, idx) => `<tr>${displayCols.map(c => `<td>${r[c.key] || "—"}</td>`).join("")}<td><button class="row-action" data-v9-edit="${workspaceV9State.selectedTable}:${idx}">Edit</button></td></tr>`).join("");
+          return `<article class="card">
+            ${subtabsHtml}
+            <div class="split-head">
+              <div>
+                <h2>Data Fact · ${schema.label}</h2>
+                <div class="stat-foot">Filtered by Workspace (${mod}) · Row Edit separates User Input Columns (top) and View Columns (bottom)</div>
+              </div>
+              <div class="btn-group-3">
+                <button class="button" data-v9-transfer="template:fact">⇩ Download Template</button>
+                <button class="button" data-v9-transfer="import:fact">⇧ Import</button>
+                <button class="button" data-v9-transfer="export:fact">↗ Export</button>
+              </div>
+            </div>
+            <div class="toolbar">
+              ${tableSelectHtml}
+              <input class="search" id="v9DataSearch" placeholder="Search rows in ${workspaceV9State.selectedTable}...">
+              <button class="button" data-v9-edit="${workspaceV9State.selectedTable}:0">＋ Add / Edit Sample</button>
+            </div>
+            <div class="table-wrap"><table id="v9FactTable"><thead><tr>${headerHtml}</tr></thead><tbody>${rowsHtml}</tbody></table></div>
+          </article>`;
+        }
+
+        if (dtab === "standard") {
+          const stdHtml = mod === "DAM"
+            ? `<div class="grid two-col">
+                <article class="card">
+                  <div class="card-title-row"><h2>Standard Attendance Reports</h2><span class="badge info">4 reports</span></div>
+                  <div class="report-list">
+                    <div class="report-item"><div><strong>Employee Status (Period)</strong><span>Joined, Rejoined, Working, Notice period, Exited</span></div><button class="row-action" data-toast="Status report generated (demo).">Run</button></div>
+                    <div class="report-item"><div><strong>Roster Print Schedule</strong><span>Weekly shifts shown with display margin Grid_Time</span></div><button class="row-action" data-toast="Roster print generated (demo).">Run</button></div>
+                    <div class="report-item"><div><strong>Daily Attendance Summary</strong><span>Rebuilt day status, worked hours, OT status</span></div><button class="row-action" data-v9-open-table="DAM_ATTENDANCE">Open Data</button></div>
+                    <div class="report-item"><div><strong>Monthly Payroll Summary</strong><span>Paid days, approved OT & lock status per employee</span></div><button class="row-action" data-v9-open-table="DAM_MONTH_SUMMARY">Open Data</button></div>
+                  </div>
+                </article>
+                <article class="card">
+                  <div class="card-title-row"><h2>Report options</h2></div>
+                  <div class="field-grid">
+                    <div class="field"><label for="damRepPeriod">Period</label><select id="damRepPeriod"><option>This week</option><option>This month</option><option>Last month</option></select></div>
+                    <div class="field"><label for="damRepStatus">Status</label><select id="damRepStatus"><option>All</option><option>OPEN_REVIEWS</option><option>READY</option><option>LOCKED</option></select></div>
+                  </div>
+                  <div style="margin-top:16px"><button class="button primary" data-toast="DAM report generated (demo).">Run selected report</button></div>
+                </article>
+              </div>`
+            : screens.reports;
+          return `<article class="card">
+            ${subtabsHtml}
+            <div class="split-head">
+              <div>
+                <h2>Standard Reports · ${mod}</h2>
+                <div class="stat-foot">Download Template provides source-table input columns; Import is recommended on Data Fact only.</div>
+              </div>
+              <div class="btn-group-3">
+                <button class="button" data-v9-transfer="template:std">⇩ Download Template</button>
+                <button class="button muted-policy" data-v9-transfer="import:std" title="Suggestion: import updates stored Data Fact tables, not calculated reports">⇧ Import (Data only?)</button>
+                <button class="button" data-v9-transfer="export:std">↗ Export</button>
+              </div>
+            </div>
+            ${stdHtml}
+          </article>`;
+        }
+
+        if (dtab === "custom") {
+          const customHtml = mod === "DAM"
+            ? `<div class="grid two-col">
+                <article class="card">
+                  <div class="card-title-row"><h2>Build a custom report · DAM</h2><span class="badge info">Private to you</span></div>
+                  <div class="field-grid">
+                    <div class="field"><label for="damCrName">Report name</label><input id="damCrName" value="Pending Review & OT Summary"></div>
+                    <div class="field"><label for="damCrTable">Start from</label><select id="damCrTable"><option>DAM_ATTENDANCE · Daily summary</option><option>DAM_MONTH_SUMMARY · Monthly summary</option><option>DAM_REVIEW · Punch Review</option><option>DAM_DUTY_SETUP · Duty setup</option></select></div>
+                    <div class="field"><label for="damCrCols">Columns</label><select id="damCrCols"><option>Employee, Duty_Date, Shift_Name, Day_Status</option><option>Employee, Paid_Days, Approved_OT_Hours, Status</option></select></div>
+                    <div class="field"><label for="damCrCond">Condition</label><select id="damCrCond"><option>Day_Status equals Pending</option><option>OT_Status equals Pending</option><option>Absent_Days more than 0</option></select></div>
+                  </div>
+                  <div style="display:flex;gap:9px;margin-top:18px"><button class="button primary" data-toast="DAM custom report generated (demo).">Run report</button><button class="button" data-toast="DAM custom report saved privately (demo).">Save report</button></div>
+                </article>
+                <article class="card">
+                  <div class="card-title-row"><h2>Preview</h2><span class="badge">Sample</span></div>
+                  <div class="empty-note">Run the report to inspect rows joined on SYS_EMP_ID.<br>Reports are private to their maker in Pilot 2.</div>
+                </article>
+              </div>`
+            : screens.custom;
+          return `<article class="card">
+            ${subtabsHtml}
+            <div class="split-head">
+              <div>
+                <h2>Custom Reports · Cross-Table Builder</h2>
+                <div class="stat-foot">Pick columns across EMP / DAM joined on SYS_EMP_ID. Private to creator.</div>
+              </div>
+              <div class="btn-group-3">
+                <button class="button" data-v9-transfer="template:custom">⇩ Download Template</button>
+                <button class="button muted-policy" data-v9-transfer="import:custom" title="Suggestion: import updates stored Data Fact tables, not joined custom reports">⇧ Import (Data only?)</button>
+                <button class="button" data-v9-transfer="export:custom">↗ Export</button>
+              </div>
+            </div>
+            ${customHtml}
+          </article>`;
+        }
+
+        return `<article class="card">
+          ${subtabsHtml}
+          <div class="split-head">
+            <div>
+              <h2>History · Field-Level Audit Log</h2>
+              <div class="stat-foot">Append-only audit log (sensitive values masked). Scope: ${scopeLine}</div>
+            </div>
+            <div class="btn-group-3">
+              <button class="button muted-policy" data-toast="History is an immutable audit log (template not applicable).">⇩ Download Template</button>
+              <button class="button muted-policy" data-toast="History is read-only; import is disabled on audit logs.">⇧ Import</button>
+              <button class="button" data-v9-transfer="export:history">↗ Export</button>
+            </div>
+          </div>
+          ${screens.history}
+        </article>`;
+      }
+
+      if (view === "settings") {
+        const groups = ["ALL", ...new Set(settingsRowsData.map(s => s.Group))];
+        const filtered = workspaceV9State.selectedSettingGroup === "ALL"
+          ? settingsRowsData
+          : settingsRowsData.filter(s => s.Group === workspaceV9State.selectedSettingGroup);
+        return `
+          <article class="card">
+            <div class="split-head">
+              <div>
+                <h2>Settings · ${workspaceV9State.selectedSettingGroup === "ALL" ? "Settings All" : workspaceV9State.selectedSettingGroup}</h2>
+                <div class="stat-foot">Every option list, margin, threshold and theme is configurable. Changes follow approval.</div>
+              </div>
+              <div class="btn-group-3">
+                <button class="button" data-v9-transfer="template:settings">⇩ Download Template</button>
+                <button class="button" data-v9-transfer="import:settings">⇧ Import</button>
+                <button class="button" data-v9-transfer="export:settings">↗ Export</button>
+              </div>
+            </div>
+            <div class="subtabs">
+              ${groups.map(g => `<button class="subtab" aria-selected="${workspaceV9State.selectedSettingGroup === g}" data-v9-setgroup="${g}">${g === "ALL" ? "Settings All" : g}</button>`).join("")}
+            </div>
+            <div class="table-wrap"><table><thead><tr><th>Setting ID</th><th>Module</th><th>Group</th><th>Current Value</th><th>Scope</th><th>Description</th><th></th></tr></thead><tbody>
+              ${filtered.map(s => `
+                <tr>
+                  <td><strong>${s.Setting_ID}</strong></td>
+                  <td><span class="pill-chip soft">${s.Module}</span></td>
+                  <td>${s.Group}</td>
+                  <td>${s.Value}</td>
+                  <td>${s.Scope}</td>
+                  <td>${s.Description}</td>
+                  <td><button class="row-action" data-v9-edit-setting="${s.Setting_ID}">Edit</button></td>
+                </tr>`).join("")}
+            </tbody></table></div>
+          </article>`;
+      }
+
+      return "";
+    }
+
+    function bindWorkspaceV9Events() {
+      document.querySelectorAll("[data-v9-action]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          workspaceV9State.selectedActionId = btn.dataset.v9Action;
+          openActionPromptModal(btn.dataset.v9Action);
+          setView("action");
+        });
+      });
+      document.querySelectorAll("[data-fav-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const f = workspaceV9State.favourites[Number(btn.dataset.favIdx)];
+          if (!f) return;
+          if (f.module) {
+            contextState.module = f.module;
+            contextState.component = componentsByModule[f.module][0][0];
+          }
+          if (f.actionId) workspaceV9State.selectedActionId = f.actionId;
+          if (f.reviewTab) workspaceV9State.reviewTab = f.reviewTab;
+          if (f.dataTab) workspaceV9State.dataTab = f.dataTab;
+          if (f.table) workspaceV9State.selectedTable = f.table;
+          activeView = f.item;
+          renderDemoLayout();
+          updateWorkspaceContext();
+        });
+      });
+      document.querySelectorAll("[data-v9-go-data]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          workspaceV9State.dataTab = btn.dataset.v9GoData;
+          setView("data");
+        });
+      });
+      document.querySelectorAll("[data-v9-run-report]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          workspaceV9State.dataTab = "standard";
+          setView("data");
+          showToast(`Running "${btn.dataset.v9RunReport}" in Data → Standard Report.`);
+        });
+      });
+      document.querySelectorAll("[data-v9-open-table]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          workspaceV9State.selectedTable = btn.dataset.v9OpenTable;
+          workspaceV9State.dataTab = "fact";
+          setView("data");
+        });
+      });
+      document.querySelectorAll("[data-v9-revtab]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          workspaceV9State.reviewTab = btn.dataset.v9Revtab;
+          setView("review");
+        });
+      });
+      document.querySelectorAll("[data-v9-datatab]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          workspaceV9State.dataTab = btn.dataset.v9Datatab;
+          setView("data");
+        });
+      });
+      document.querySelectorAll("[data-v9-setgroup]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          workspaceV9State.selectedSettingGroup = btn.dataset.v9Setgroup;
+          setView("settings");
+        });
+      });
+      const tableSel = document.getElementById("v9TableSelect");
+      if (tableSel) {
+        tableSel.addEventListener("change", () => {
+          workspaceV9State.selectedTable = tableSel.value;
+          setView("data");
+        });
+      }
+      const v9Search = document.getElementById("v9DataSearch");
+      if (v9Search) {
+        v9Search.addEventListener("input", () => {
+          const q = v9Search.value.toLowerCase();
+          document.querySelectorAll("#v9FactTable tbody tr").forEach(tr => {
+            tr.hidden = !tr.textContent.toLowerCase().includes(q);
+          });
+        });
+      }
+      document.querySelectorAll("[data-v9-edit]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const [tbl, idx] = btn.dataset.v9Edit.split(":");
+          openTwoBlockRowEditModal(tbl, Number(idx) || 0);
+        });
+      });
+      document.querySelectorAll("[data-v9-transfer]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const [kind, src] = btn.dataset.v9Transfer.split(":");
+          const schema = dataTableSchemas[workspaceV9State.selectedTable] || dataTableSchemas.EMP_EMPLOYEE;
+          if (src === "fact") {
+            openTemplateOrTransferModal(kind, schema.label, schema.inputCols.map(c => c.key), false);
+          } else if (src === "settings") {
+            openTemplateOrTransferModal(kind, "Settings All", ["Setting_ID", "Module", "Value", "Scope", "Description"], false);
+          } else if (src === "history") {
+            openTemplateOrTransferModal(kind, "Change History", ["When", "User", "Table", "Row", "Field", "Old_Value", "New_Value", "Reason", "Batch_ID"], false);
+          } else {
+            openTemplateOrTransferModal(kind, src === "std" ? "Standard Report (source upload template)" : "Custom Report (source upload template)", schema.inputCols.map(c => c.key), true);
+          }
+        });
+      });
+      document.querySelectorAll("[data-v9-edit-setting]").forEach(btn => {
+        btn.addEventListener("click", () => openSettingEditModal(btn.dataset.v9EditSetting));
+      });
+      const customRevBtn = document.getElementById("v9BuildCustomReviewBtn");
+      if (customRevBtn) customRevBtn.addEventListener("click", openBuildCustomReviewModal);
+    }
+
+    function updateWorkspaceContext() {
+      const company = scopeChoices.company.find(([value]) => value === scopeState.company)[1];
+      const engine = contextState.engine;
+      const module = contextState.module;
+      const compEntry = (contextOptionsFor("component") || []).find(([value]) => value === contextState.component)
+        || componentsByModule[module][0];
+      const component = compEntry ? compEntry[1] : contextState.component;
+
+      document.getElementById("moduleCrumb").textContent =
+        `${company} / ${engine} / ${module} / ${component}`;
+      document.getElementById("eyebrow").textContent =
+        `${moduleNames[module]} · ${module}`;
+      document.getElementById("workspaceLabel").textContent =
+        demoLayouts[activeDemo].staticItem || demoLayouts[activeDemo].sideItem || demoLayouts[activeDemo].secondItem
+          ? "Item"
+          : `${module} · ${component}`;
+      document.getElementById("prototypeNotice").textContent = demoLayouts[activeDemo].useFiveItemWorkspace
+        ? `Iteration 007 · Screen Demo ${activeDemo}: 5-Item Workspace (Dashboard, Action, Review, Data, Settings) · 6-level Organization Filter · Combined Role (role-based screen config deferred to next step).`
+        : (engine === "HRMS" && module === "EMP"
+          ? `Screen Demo ${activeDemo}: organizational hierarchy and employee details are synthetic.`
+          : `Screen Demo ${activeDemo}: shared workspace preview; module-specific content is not defined.`);
+      setView(activeView);
+    }
+
+    function setView(view) {
+      const isV9 = Boolean(demoLayouts[activeDemo]?.useFiveItemWorkspace);
+      if (isV9) {
+        if (!fiveItemCopy[view]) view = "dashboard";
+        activeView = view;
+        const [title, subtitle, action] = fiveItemCopy[view];
+        document.getElementById("pageTitle").textContent = title;
+        document.getElementById("viewCrumb").textContent = view === "data"
+          ? `${title} › ${{ fact: "Data Fact", standard: "Standard Report", custom: "Custom Report", history: "History" }[workspaceV9State.dataTab]}`
+          : title;
+        document.getElementById("pageSubtitle").textContent = subtitle;
+        document.getElementById("primaryAction").textContent = action;
+        document.getElementById("primaryAction").hidden = false;
+        document.querySelectorAll("[data-item-picker]").forEach(select => { select.value = view; });
+        document.getElementById("viewContent").innerHTML = renderWorkspaceV9(view);
+        bindWorkspaceV9Events();
+        document.querySelectorAll("[data-toast]").forEach(button => {
+          button.addEventListener("click", () => showToast(button.dataset.toast));
+        });
+        return;
+      }
+
+      if (!screens[view]) return;
+      activeView = view;
+      const [title, subtitle, action] = viewCopy[view];
+      const isEmp = contextState.engine === "HRMS" && contextState.module === "EMP";
+      document.getElementById("pageTitle").textContent = title;
+      document.getElementById("viewCrumb").textContent = title;
+      document.getElementById("pageSubtitle").textContent = isEmp
+        ? subtitle
+        : `Shared ${title.toLowerCase()} workspace pattern; module-specific content is pending design.`;
+      document.getElementById("primaryAction").textContent = action;
+      document.getElementById("primaryAction").hidden = !isEmp;
+      document.querySelectorAll("[data-item-picker]").forEach(select => { select.value = view; });
+      document.getElementById("viewContent").innerHTML = isEmp
+        ? screens[view]
+        : `<div class="empty-note">${moduleNames[contextState.module]} · ${componentsByModule[contextState.module].find(([value]) => value === contextState.component)[1]}<br>Shared view layout preview only. Module-specific content is not defined in this demo.</div>`;
+      document.querySelectorAll(".nav-item").forEach(button => {
+        if (button.dataset.view === view) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
+      });
+      document.querySelectorAll("[data-goto]").forEach(button => {
+        button.addEventListener("click", () => setView(button.dataset.goto));
+      });
+      document.querySelectorAll("[data-toast]").forEach(button => {
+        button.addEventListener("click", () => showToast(button.dataset.toast));
+      });
+      const search = document.getElementById("dataSearch");
+      if (search) {
+        search.addEventListener("input", () => {
+          const query = search.value.toLowerCase();
+          document.querySelectorAll("#employeeTable tbody tr").forEach(row => {
+            row.hidden = !row.textContent.toLowerCase().includes(query);
+          });
+        });
+      }
+    }
+
+    document.getElementById("demoModalClose").addEventListener("click", closeDemoModal);
+    document.getElementById("demoModalBackdrop").addEventListener("click", event => {
+      if (event.target.id === "demoModalBackdrop") closeDemoModal();
+    });
+
+    document.getElementById("primaryAction").addEventListener("click", () => {
+      if (demoLayouts[activeDemo]?.useFiveItemWorkspace) {
+        if (activeView === "action") openActionPromptModal(workspaceV9State.selectedActionId);
+        else if (activeView === "review") openBuildCustomReviewModal();
+        else if (activeView === "data" || activeView === "settings") {
+          const schema = dataTableSchemas[workspaceV9State.selectedTable] || dataTableSchemas.EMP_EMPLOYEE;
+          openTemplateOrTransferModal("template", activeView === "settings" ? "Settings All" : schema.label, activeView === "settings" ? ["Setting_ID", "Module", "Value", "Scope"] : schema.inputCols.map(c => c.key), false);
+        } else {
+          showToast("Pinned current scope shortcut to Favourites (demo).");
+        }
+        return;
+      }
+      if (activeView === "dashboard" || activeView === "actions") setView("actions");
+      else showToast(`${viewCopy[activeView][2]} — demo only`);
+    });
+
+    document.getElementById("settingsButton").addEventListener("click", () => {
+      setView("settings");
+    });
+    document.getElementById("notificationsButton").addEventListener("click", () => {
+      if (demoLayouts[activeDemo]?.useFiveItemWorkspace) setView("review");
+      else showToast("Notifications — demo only.");
+    });
+    document.getElementById("accountButton").addEventListener("click", () => {
+      if (demoLayouts[activeDemo]?.useFiveItemWorkspace) {
+        const roleLabel = combinedRoleChoices.find(([v]) => v === contextState.role)?.[1] || contextState.role;
+        showToast(`Role: ${roleLabel} · Scope: ${scopeSummaryString()}`);
+      } else {
+        showToast("Account menu — demo only.");
+      }
+    });
+    document.querySelectorAll(".sidebar-filter-card > summary").forEach(summary => {
+      summary.addEventListener("click", event => {
+        if (summary.parentElement.dataset.collapsible !== "true") event.preventDefault();
+      });
+    });
+    document.getElementById("demoPicker").addEventListener("change", event => setDemoLayout(event.target.value));
+    document.getElementById("themePicker").addEventListener("change", event => {
+      document.documentElement.dataset.theme = event.target.value;
+    });
+    document.querySelectorAll(".nav-item").forEach(button => {
+      button.addEventListener("click", () => setView(button.dataset.view));
+    });
+
+    const initialDemoParam = new URLSearchParams(window.location.search).get("demo");
+    setDemoLayout(demoLayouts[initialDemoParam] ? initialDemoParam : "9");
+  </script>
+</body>
+</html>
